@@ -11,6 +11,11 @@ I use AI tools for the following tasks:
 | API 2 (`POST /api/apply-coupon`) Pass 3 — Security Testing & SEC-01–SEC-07 mapping | Antigravity (Gemini) |
 | API 2 (`POST /api/apply-coupon`) Pass 4 — Schema Validation & Postman v2.1 Export | Antigravity (Gemini) |
 | API 2 (`POST /api/apply-coupon`) Audit, SUT Verification & Student Extensions | Antigravity (Gemini) |
+| API 3 (`PUT /api/admin/orders/:id/status`) Pass 1 — Domain Partitions test generation | Antigravity (Gemini) |
+| API 3 (`PUT /api/admin/orders/:id/status`) Pass 2 — State Transitions test generation | Antigravity (Gemini) |
+| API 3 (`PUT /api/admin/orders/:id/status`) Pass 3 — Security Testing & SEC-01–SEC-07 mapping | Antigravity (Gemini) |
+| API 3 (`PUT /api/admin/orders/:id/status`) Pass 4 — Schema Validation & Postman v2.1 Export | Antigravity (Gemini) |
+| API 3 (`PUT /api/admin/orders/:id/status`) Audit, SUT Verification & Student Extensions | Antigravity (Gemini) |
 
 *Time zone for all timestamps: `UTC+07:00`.*
 
@@ -149,5 +154,71 @@ Complete `eshop-api-test-gen` Pass 4 (Schema Validation & Export) for `POST /api
 Generated 6 Pass 4 schema validation cases (`FR-09-P4-01` to `FR-09-P4-06`) in Vietnamese and delivered:
 - `test-cases/api2_coupon_ai_raw.md`: Full Vietnamese specification of all **43 AI-generated cases** across Passes 1–4, `SEC-01`–`SEC-07` applicability ledger, `TBD — human review` summary, and human review checklist.
 - `postman/api2_coupon.postman_collection.json`: Initial runnable Postman v2.1 JSON collection containing the 15 resolved cases plus `Setup - Login Customer`, with `pm.test` assertions and collection-level `X-Student-Id` pre-request script.
+
+---
+
+### Interaction #9 — API 3 (`PUT /api/admin/orders/:id/status`) Pass 1 — Domain Partitions test generation
+
+- **AI Tool:** Antigravity (Gemini)
+- **Date & Time:** 2026-12-02 13:09:19
+- **Prompt:**
+
+```text
+Use the `eshop-api-test-gen` skill to start Pass 1 (Domain Partitions) ONLY for API 3: `PUT /api/admin/orders/:id/status` (FR-18). Read `api_specification.md` and `README.md` first, write all descriptive text in Vietnamese, generate 12–15 test cases (`FR-18-P1-01` to `FR-18-P1-15`) covering path parameter `:id` and JSON body field `status` (valid enum values `pending`, `confirmed`, `shipping`, `delivered`, `canceled`; invalid status strings/case sensitivity; missing/null/empty/wrong types for `status`; non-existent, zero, negative, and non-numeric `:id`), show the checkpoint table, and stop.
+```
+
+- **AI Output:**
+
+Generated the Pass 1 checkpoint table in Vietnamese for `PUT /api/admin/orders/:id/status` (FR-18) with **15 test cases** (`FR-18-P1-01` to `FR-18-P1-15`) covering valid enum values (`confirmed`, `shipping`, `delivered`, `canceled`, and `pending` self-transition ambiguity), invalid/case-sensitive/missing/null/empty/wrong-type `status` partitions, and non-existent (`999999`), zero (`0`), negative (`-1`), and non-numeric (`abc`) `:id` partitions, documented 4 `TBD — human review` contract gaps, and stopped for user review.
+
+---
+
+### Interaction #10 — API 3 (`PUT /api/admin/orders/:id/status`) Pass 2 — State Transitions test generation
+
+- **AI Tool:** Antigravity (Gemini)
+- **Date & Time:** 2026-12-02 13:13:13
+- **Prompt:**
+
+```text
+Continue with `eshop-api-test-gen` Pass 2 (State Transitions) ONLY for `PUT /api/admin/orders/:id/status` (FR-18) in Vietnamese. Generate 8–10 cases (`FR-18-P2-01` to `FR-18-P2-10`) covering the full valid lifecycle (`pending -> confirmed -> shipping -> delivered`), valid cancellation paths (`pending -> canceled`, `confirmed -> canceled`), invalid state jumps (`pending -> delivered`, `pending -> shipping`), backward transitions (`shipping -> confirmed`), and terminal-state immutability (modifying `delivered` or `canceled` orders), then stop at the checkpoint.
+```
+
+- **AI Output:**
+
+Generated the Pass 2 checkpoint table in Vietnamese for `PUT /api/admin/orders/:id/status` (FR-18) with **10 state-transition test cases** (`FR-18-P2-01` to `FR-18-P2-10`) using independent per-case fixtures, covering the 3-step valid lifecycle (`pending → confirmed → shipping → delivered`), valid cancellations (`pending → canceled`, `confirmed → canceled`), invalid jumps (`pending → delivered`, `pending → shipping`, `confirmed → delivered`), backward transitions (`shipping → confirmed`, `confirmed → pending`), and terminal-state immutability (`delivered` and `canceled`), documented 2 `TBD — human review` points, and stopped at the checkpoint.
+
+---
+
+### Interaction #11 — API 3 (`PUT /api/admin/orders/:id/status`) Pass 3 — Security Testing & SEC-01–SEC-07 mapping
+
+- **AI Tool:** Antigravity (Gemini)
+- **Date & Time:** 2026-12-02 13:30:00
+- **Prompt:**
+
+```text
+Continue with `eshop-api-test-gen` Pass 3 (Security Testing) ONLY for `PUT /api/admin/orders/:id/status` (FR-18) in Vietnamese. Map SEC-01 through SEC-07 using the applicability ledger, generate 10–12 cases (`FR-18-P3-01` to `FR-18-P3-12`) covering missing/malformed/expired Bearer token (SEC-02), horizontal/vertical privilege escalation where a `customer` token attempts to update order status (SEC-03 / FR-12), parameterization review (`N/A` for SEC-05), output escaping review (`N/A` for SEC-04), and error/data hygiene, then stop at the checkpoint.
+```
+
+- **AI Output:**
+
+Generated the Pass 3 checkpoint in Vietnamese for `PUT /api/admin/orders/:id/status` (FR-18) including the `SEC-01`–`SEC-07` applicability ledger and **12 distinct test cases** (`FR-18-P3-01` to `FR-18-P3-12`), separated into **10 HTTP contract checks** (missing/empty/wrong-scheme/malformed/expired Bearer token, `customer` role vertical escalation including order owner, non-admin role claim, error hygiene, data minimization) and **2 review-only items** (`N/A` HTTP status for `SEC-05` parameterized queries and `SEC-04` output escaping), plus 2 `TBD — human review` points, and stopped at the checkpoint.
+
+---
+
+### Interaction #12 — API 3 (`PUT /api/admin/orders/:id/status`) Pass 4 — Schema Validation & Postman v2.1 Export
+
+- **AI Tool:** Antigravity (Gemini)
+- **Date & Time:** 2026-12-02 13:39:59
+- **Prompt:**
+
+```text
+Complete `eshop-api-test-gen` Pass 4 (Schema Validation & Export) for `PUT /api/admin/orders/:id/status` (FR-18) in Vietnamese. Generate 5–6 schema cases (`FR-18-P4-01` to `FR-18-P4-06`) verifying the 200 response structure, updated `status` reflection, absence of sensitive fields, and 4xx error JSON schema; combine all 4 passes (>= 35 cases) into `test-cases/api3_order_status_ai_raw.md`; and export the initial runnable Postman v2.1 JSON collection to `postman/api3_order_status.postman_collection.json` with `studentId` = `"23120367"`.
+```
+
+- **AI Output:**
+
+Generated 6 Pass 4 schema validation cases (`FR-18-P4-01` to `FR-18-P4-06`) in Vietnamese and delivered:
+- `test-cases/api3_order_status_ai_raw.md`: Full Vietnamese specification of all **43 AI-generated cases** across Passes 1–4, `SEC-01`–`SEC-07` applicability ledger, `TBD — human review` summary (17 unresolved cases), and human review checklist.
+- `postman/api3_order_status.postman_collection.json`: Initial runnable Postman v2.1 JSON collection (5 folders, 28 requests covering 2 setup auth requests and 24 resolved runnable cases) with `pm.test` assertions and collection-level `X-Student-Id: 23120367` pre-request script.
 
 ---
