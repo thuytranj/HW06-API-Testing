@@ -10,12 +10,11 @@ I use AI tools for the following tasks:
 | API 2 (`POST /api/apply-coupon`) Pass 2 — State Transitions test generation | Antigravity (Gemini) |
 | API 2 (`POST /api/apply-coupon`) Pass 3 — Security Testing & SEC-01–SEC-07 mapping | Antigravity (Gemini) |
 | API 2 (`POST /api/apply-coupon`) Pass 4 — Schema Validation & Postman v2.1 Export | Antigravity (Gemini) |
-| API 2 (`POST /api/apply-coupon`) Audit, SUT Verification & Student Extensions | Antigravity (Gemini) |
 | API 3 (`PUT /api/admin/orders/:id/status`) Pass 1 — Domain Partitions test generation | Antigravity (Gemini) |
 | API 3 (`PUT /api/admin/orders/:id/status`) Pass 2 — State Transitions test generation | Antigravity (Gemini) |
 | API 3 (`PUT /api/admin/orders/:id/status`) Pass 3 — Security Testing & SEC-01–SEC-07 mapping | Antigravity (Gemini) |
 | API 3 (`PUT /api/admin/orders/:id/status`) Pass 4 — Schema Validation & Postman v2.1 Export | Antigravity (Gemini) |
-| API 3 (`PUT /api/admin/orders/:id/status`) Audit, SUT Verification & Student Extensions | Antigravity (Gemini) |
+| Master Postman Collection Merge, Environment/CSV & Excel Summary Generation | Antigravity (Gemini) |
 
 *Time zone for all timestamps: `UTC+07:00`.*
 
@@ -220,5 +219,64 @@ Complete `eshop-api-test-gen` Pass 4 (Schema Validation & Export) for `PUT /api/
 Generated 6 Pass 4 schema validation cases (`FR-18-P4-01` to `FR-18-P4-06`) in Vietnamese and delivered:
 - `test-cases/api3_order_status_ai_raw.md`: Full Vietnamese specification of all **43 AI-generated cases** across Passes 1–4, `SEC-01`–`SEC-07` applicability ledger, `TBD — human review` summary (17 unresolved cases), and human review checklist.
 - `postman/api3_order_status.postman_collection.json`: Initial runnable Postman v2.1 JSON collection (5 folders, 28 requests covering 2 setup auth requests and 24 resolved runnable cases) with `pm.test` assertions and collection-level `X-Student-Id: 23120367` pre-request script.
+
+---
+
+
+### Interaction #13 — Master Postman Collection Merge, Environment/CSV & Excel Summary Generation
+
+- **AI Tool:** Antigravity (Gemini)
+- **Date & Time:** 2026-12-02 15:15:00
+- **Prompt:**
+
+````text
+Merge the three audited Postman v2.1 collections (`postman/api1_login.postman_collection.json`, `postman/api2_coupon.postman_collection.json`, and `postman/api3_order_status.postman_collection.json`) into a single master Postman v2.1 collection at `postman/eshop_hw06.postman_collection.json` (with `studentId` = `"23120367"` and `console.log("X-Student-Id:", ...)` at the collection level).
+
+Apply these fixes during the merge:
+1. Convert `FR-02-P1-14` from an async `pm.sendRequest` into a sequential 2-step folder (`[Setup] Register` -> `[Step 1] Login`).
+2. Add admin setup requests (`POST /api/admin/coupons`, `DELETE /api/admin/coupons/:id`, `POST /api/coupon-usage`) in API 2's Setup folder to dynamically seed `VIP100`, `EXPIRED`, `FIXED_OVER`, `TEMP_DEL`, and prior usage fixtures so no test fails due to missing database fixtures.
+3. Also generate:
+   - `postman/eshop_local.postman_environment.json` (`baseUrl` = `http://localhost:3000`, `studentId` = `23120367`).
+   - `postman/login_data.csv` (10 rows of valid/invalid/edge-case login inputs) for Postman Collection Runner data-driven testing.
+   - `test-cases/HW06_Test_Cases_and_Summary.xlsx` containing 4 sheets (`Summary`, `API1_Login`, `API2_ApplyCoupon`, `API3_OrderStatus`) with all AI cases, audit labels (`VALID`/`INVALID`/`INCOMPLETE`), audit reasons, and student extensions.
+````
+
+- **AI Output:**
+
+Merged the three audited Postman v2.1 collections and generated all requested HW06 artifacts:
+- `postman/eshop_hw06.postman_collection.json`: Master Postman v2.1 collection combining API 1 (`POST /api/login`), API 2 (`POST /api/apply-coupon`), and API 3 (`PUT /api/admin/orders/:id/status`) with `studentId` = `"23120367"`, collection-level `X-Student-Id` pre-request script (`console.log("X-Student-Id:", ...)`), sequential 2-step `FR-02-P1-14` folder (`[Setup] Register` -> `[Step 1] Login`), and 17-step API 2 `Setup` folder dynamically seeding `VIP100`, `EXPIRED`, `FIXED_OVER`, `TEMP_DEL` (created & deleted), and prior `coupon_usage` fixtures for `FR-09-P2-03` and `FR-09-P2-04`.
+- `postman/eshop_local.postman_environment.json`: Local Postman environment with `baseUrl` = `http://localhost:3000` and `studentId` = `23120367`.
+- `postman/login_data.csv`: Header + 10 rows of valid, invalid, and edge-case login inputs for Postman Collection Runner data-driven testing.
+- `test-cases/HW06_Test_Cases_and_Summary.xlsx`: 4-sheet workbook (`Summary`, `API1_Login`, `API2_ApplyCoupon`, `API3_OrderStatus`) containing all 127 AI-audited cases (`48 VALID`, `73 INCOMPLETE`, `6 INVALID`), audit reasoning, corrected expected results, and 18 student extensions (145 total cases).
+
+---
+
+
+
+### Interaction #13 — Master Postman Collection Merge, Environment/CSV & Excel Summary Generation
+
+- **AI Tool:** Antigravity (Gemini)
+- **Date & Time:** 2026-12-02 15:15:00
+- **Prompt:**
+
+````text
+Merge the three audited Postman v2.1 collections (`postman/api1_login.postman_collection.json`, `postman/api2_coupon.postman_collection.json`, and `postman/api3_order_status.postman_collection.json`) into a single master Postman v2.1 collection at `postman/eshop_hw06.postman_collection.json` (with `studentId` = `"23120367"` and `console.log("X-Student-Id:", ...)` at the collection level).
+
+Apply these fixes during the merge:
+1. Convert `FR-02-P1-14` from an async `pm.sendRequest` into a sequential 2-step folder (`[Setup] Register` -> `[Step 1] Login`).
+2. Add admin setup requests (`POST /api/admin/coupons`, `DELETE /api/admin/coupons/:id`, `POST /api/coupon-usage`) in API 2's Setup folder to dynamically seed `VIP100`, `EXPIRED`, `FIXED_OVER`, `TEMP_DEL`, and prior usage fixtures so no test fails due to missing database fixtures.
+3. Also generate:
+   - `postman/eshop_local.postman_environment.json` (`baseUrl` = `http://localhost:3000`, `studentId` = `23120367`).
+   - `postman/login_data.csv` (10 rows of valid/invalid/edge-case login inputs) for Postman Collection Runner data-driven testing.
+   - `test-cases/HW06_Test_Cases_and_Summary.xlsx` containing 4 sheets (`Summary`, `API1_Login`, `API2_ApplyCoupon`, `API3_OrderStatus`) with all AI cases, audit labels (`VALID`/`INVALID`/`INCOMPLETE`), audit reasons, and student extensions.
+````
+
+- **AI Output:**
+
+Merged the three audited Postman v2.1 collections and generated all requested HW06 artifacts:
+- `postman/eshop_hw06.postman_collection.json`: Master Postman v2.1 collection combining API 1 (`POST /api/login`), API 2 (`POST /api/apply-coupon`), and API 3 (`PUT /api/admin/orders/:id/status`) with `studentId` = `"23120367"`, collection-level `X-Student-Id` pre-request script (`console.log("X-Student-Id:", ...)`), sequential 2-step `FR-02-P1-14` folder (`[Setup] Register` -> `[Step 1] Login`), and 17-step API 2 `Setup` folder dynamically seeding `VIP100`, `EXPIRED`, `FIXED_OVER`, `TEMP_DEL` (created & deleted), and prior `coupon_usage` fixtures for `FR-09-P2-03` and `FR-09-P2-04`.
+- `postman/eshop_local.postman_environment.json`: Local Postman environment with `baseUrl` = `http://localhost:3000` and `studentId` = `23120367`.
+- `postman/login_data.csv`: Header + 10 rows of valid, invalid, and edge-case login inputs for Postman Collection Runner data-driven testing.
+- `test-cases/HW06_Test_Cases_and_Summary.xlsx`: 4-sheet workbook (`Summary`, `API1_Login`, `API2_ApplyCoupon`, `API3_OrderStatus`) containing all 127 AI-audited cases (`48 VALID`, `73 INCOMPLETE`, `6 INVALID`), audit reasoning, corrected expected results, and 18 student extensions (145 total cases).
 
 ---
