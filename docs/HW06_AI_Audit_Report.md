@@ -6,6 +6,11 @@ I use AI tools for the following tasks:
 | API 1 (`POST /api/login`) Pass 2 — State Transitions test generation | Antigravity (Gemini) |
 | API 1 (`POST /api/login`) Pass 3 — Security Testing & SEC-01–SEC-07 mapping | Antigravity (Gemini) |
 | API 1 (`POST /api/login`) Pass 4 — Schema Validation & Postman v2.1 Export | Antigravity (Gemini) |
+| API 2 (`POST /api/apply-coupon`) Pass 1 — Domain Partitions test generation | Antigravity (Gemini) |
+| API 2 (`POST /api/apply-coupon`) Pass 2 — State Transitions test generation | Antigravity (Gemini) |
+| API 2 (`POST /api/apply-coupon`) Pass 3 — Security Testing & SEC-01–SEC-07 mapping | Antigravity (Gemini) |
+| API 2 (`POST /api/apply-coupon`) Pass 4 — Schema Validation & Postman v2.1 Export | Antigravity (Gemini) |
+| API 2 (`POST /api/apply-coupon`) Audit, SUT Verification & Student Extensions | Antigravity (Gemini) |
 
 *Time zone for all timestamps: `UTC+07:00`.*
 
@@ -78,5 +83,71 @@ Complete `eshop-api-test-gen` Pass 4 (Schema Validation & Export) for `POST /api
 Generated 6 Pass 4 schema validation cases (`FR-02-P4-01` to `FR-02-P4-06`) and delivered:
 - `test-cases/api1_login_ai_raw.md`: Full Vietnamese specification of all **41 AI-generated cases** across Passes 1–4, `SEC-01`–`SEC-07` mapping, `TBD — human review` list, and human review checklist.
 - `postman/api1_login.postman_collection.json`: Initial runnable Postman v2.1 JSON collection containing the 7 resolved cases (`FR-02-P1-01`, `FR-02-P1-02`, `FR-02-P3-01`, `FR-02-P3-03`, `FR-02-P3-06`, `FR-02-P4-01`, `FR-02-P4-02`) with `pm.test` assertions and collection-level `X-Student-Id: 23120367` pre-request script.
+
+---
+
+### Interaction #5 — API 2 (`POST /api/apply-coupon`) Pass 1 — Domain Partitions test generation
+
+- **AI Tool:** Antigravity (Gemini)
+- **Date & Time:** 2026-12-02 01:42:45
+- **Prompt:**
+
+```text
+Use the `eshop-api-test-gen` skill to start Pass 1 (Domain Partitions) ONLY for API 2: `POST /api/apply-coupon` (FR-09). Read `api_specification.md` and `README.md` first, write all descriptive text in Vietnamese, generate 12–15 test cases (`FR-09-P1-01` to `FR-09-P1-15`) covering `code`, `total_amount`, and `user_id` (valid values, boundary `min_order_amount`, `total_amount <= 0`, missing/null/empty/wrong types), show the checkpoint table, and stop.
+```
+
+- **AI Output:**
+
+Generated the Pass 1 checkpoint table in Vietnamese for `POST /api/apply-coupon` (FR-09) with **15 test cases** (`FR-09-P1-01` to `FR-09-P1-15`) covering valid `percent`/`fixed` coupons (`SAVE10`, `BIGBUY`), `min_order_amount` boundary values (`299999`, `300000`, `300001`), `total_amount <= 0` (`0`, `-100000`), and missing/null/empty/wrong-type/non-existent partitions for `code`, `total_amount`, and `user_id`, documented 4 `TBD — human review` contract gaps, and stopped for user review.
+
+---
+
+### Interaction #6 — API 2 (`POST /api/apply-coupon`) Pass 2 — State Transitions test generation
+
+- **AI Tool:** Antigravity (Gemini)
+- **Date & Time:** 2026-12-02 01:44:57
+- **Prompt:**
+
+```text
+Continue with `eshop-api-test-gen` Pass 2 (State Transitions) ONLY for `POST /api/apply-coupon` (FR-09) in Vietnamese. Generate 8–10 cases (`FR-09-P2-01` to `FR-09-P2-10`) covering active coupon -> used below limit -> reaching `max_uses_per_user` limit, expired coupon (`expired_at`), deleted/non-existent coupon, and precondition failures (`total_amount < min_order_amount`), then stop at the checkpoint.
+```
+
+- **AI Output:**
+
+Generated the Pass 2 checkpoint table in Vietnamese for `POST /api/apply-coupon` (FR-09) with **10 state-transition test cases** (`FR-09-P2-01` to `FR-09-P2-10`) using independent per-case fixtures, covering active coupon (`used_count = 0`), below-limit (`1 < 2`), reaching `max_uses_per_user` (`2/2` and `1/1`), per-user usage isolation, expired coupon (`EXPIRED`), inactive coupon (`is_active = 0`), deleted coupon (`DELETE /api/admin/coupons/:id`), and failed preconditions (`total_amount < min_order_amount` and unauthenticated request) leaving state unchanged, plus 2 `TBD — human review` points, and stopped at the checkpoint.
+
+---
+
+### Interaction #7 — API 2 (`POST /api/apply-coupon`) Pass 3 — Security Testing & SEC-01–SEC-07 mapping
+
+- **AI Tool:** Antigravity (Gemini)
+- **Date & Time:** 2026-12-02 01:45:36
+- **Prompt:**
+
+```text
+Continue with `eshop-api-test-gen` Pass 3 (Security Testing) ONLY for `POST /api/apply-coupon` (FR-09) in Vietnamese. Map SEC-01 through SEC-07 using the applicability ledger, generate 10–12 cases (`FR-09-P3-01` to `FR-09-P3-12`) covering missing/invalid JWT token, IDOR (`user_id` mismatch between JWT and request body), parameterization review (`N/A`), and error hygiene, then stop at the checkpoint.
+```
+
+- **AI Output:**
+
+Generated the Pass 3 checkpoint in Vietnamese for `POST /api/apply-coupon` (FR-09) including the `SEC-01`–`SEC-07` applicability ledger and **12 distinct test cases** (`FR-09-P3-01` to `FR-09-P3-12`), separated into **9 HTTP contract checks** (empty Bearer, malformed JWT, expired JWT, wrong auth scheme, `user_id` mismatch IDOR, customer role policy, data minimization, error hygiene, server-side calculation integrity) and **3 review-only items** (`N/A` HTTP status for `SEC-02` ownership check, `SEC-05` parameterized queries, and `SEC-04` output escaping), plus 3 `TBD — human review` points, and stopped at the checkpoint.
+
+---
+
+### Interaction #8 — API 2 (`POST /api/apply-coupon`) Pass 4 — Schema Validation & Postman v2.1 Export
+
+- **AI Tool:** Antigravity (Gemini)
+- **Date & Time:** 2026-12-02 01:46:43
+- **Prompt:**
+
+```text
+Complete `eshop-api-test-gen` Pass 4 (Schema Validation & Export) for `POST /api/apply-coupon` (FR-09) in Vietnamese. Generate 5–6 schema cases (`FR-09-P4-01` to `FR-09-P4-06`) checking `discount_amount`, `final_amount`, and non-negative total guarantees, combine all 4 passes (>= 35 cases) into `test-cases/api2_coupon_ai_raw.md`, and export the runnable Postman v2.1 JSON collection to `postman/api2_coupon.postman_collection.json`.
+```
+
+- **AI Output:**
+
+Generated 6 Pass 4 schema validation cases (`FR-09-P4-01` to `FR-09-P4-06`) in Vietnamese and delivered:
+- `test-cases/api2_coupon_ai_raw.md`: Full Vietnamese specification of all **43 AI-generated cases** across Passes 1–4, `SEC-01`–`SEC-07` applicability ledger, `TBD — human review` summary, and human review checklist.
+- `postman/api2_coupon.postman_collection.json`: Initial runnable Postman v2.1 JSON collection containing the 15 resolved cases plus `Setup - Login Customer`, with `pm.test` assertions and collection-level `X-Student-Id` pre-request script.
 
 ---
