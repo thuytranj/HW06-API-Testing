@@ -1,0 +1,2246 @@
+newman
+
+EShop HW06 - Master API Test Collection
+
+❏ API 1 - POST /api/login (FR-02) / Pass 1 - Domain Partitions
+↳ FR-02-P1-01 - Valid customer login
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 25ms]
+  ✓  FR-02-P1-01: Status code is 200
+  ✓  FR-02-P1-01: Response contains JWT token and user object
+  1. FR-02-P1-01: Sensitive fields (password, password_hash, reset_token) absent
+
+↳ FR-02-P1-02 - Valid admin login
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 3ms]
+  ✓  FR-02-P1-02: Status code is 200
+  ✓  FR-02-P1-02: Response contains JWT token and user object
+  2. FR-02-P1-02: Sensitive fields (password, password_hash, reset_token) absent
+  ✓  FR-02-P1-02: User role is admin
+
+↳ FR-02-P1-03 - Missing email
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 2ms]
+  ✓  FR-02-P1-03: Status is 400, 401
+  ✓  FR-02-P1-03: Error response has no token
+
+↳ FR-02-P1-04 - Null email
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 2ms]
+  ✓  FR-02-P1-04: Status is 400, 401
+  ✓  FR-02-P1-04: Error response has no token
+
+↳ FR-02-P1-05 - Empty email
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 2ms]
+  ✓  FR-02-P1-05: Status is 400, 401
+  ✓  FR-02-P1-05: Error response has no token
+
+↳ FR-02-P1-06 - Whitespace email
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 1ms]
+  ✓  FR-02-P1-06: Status is 400, 401
+  ✓  FR-02-P1-06: Error response has no token
+
+↳ FR-02-P1-07 - Invalid email format
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 2ms]
+  ✓  FR-02-P1-07: Status is 400, 401
+  ✓  FR-02-P1-07: Error response has no token
+
+↳ FR-02-P1-08 - Wrong type email (number)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 2ms]
+  ✓  FR-02-P1-08: Status is 400, 401
+  ✓  FR-02-P1-08: Error response has no token
+
+↳ FR-02-P1-09 - Unregistered email
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 4ms]
+  ✓  FR-02-P1-09: Status is 401
+  ✓  FR-02-P1-09: Error response has no token
+
+↳ FR-02-P1-10 - Missing password
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 1ms]
+  ✓  FR-02-P1-10: Status is 400, 401
+  ✓  FR-02-P1-10: Error response has no token
+
+↳ FR-02-P1-11 - Null password
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 1ms]
+  ✓  FR-02-P1-11: Status is 400, 401
+  ✓  FR-02-P1-11: Error response has no token
+
+↳ FR-02-P1-12 - Empty password
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 1ms]
+  ✓  FR-02-P1-12: Status is 400, 401
+  ✓  FR-02-P1-12: Error response has no token
+
+↳ FR-02-P1-13 - Wrong type password (number)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 2ms]
+  ✓  FR-02-P1-13: Status is 400, 401
+  ✓  FR-02-P1-13: Error response has no token
+
+❏ API 1 - POST /api/login (FR-02) / Pass 1 - Domain Partitions / FR-02-P1-14 - Wrong password for existing user
+↳ FR-02-P1-14 [Setup] Register
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 2ms]
+  ✓  FR-02-P1-14 [Setup]: Fixture registered (200)
+
+↳ FR-02-P1-14 [Step 1] Login
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 1ms]
+  ✓  FR-02-P1-14: Status is 401
+  ✓  FR-02-P1-14: Error response has no token
+
+❏ API 1 - POST /api/login (FR-02) / Pass 1 - Domain Partitions
+↳ FR-02-P1-15 - Empty JSON body
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 1ms]
+  ✓  FR-02-P1-15: Status is 400, 401
+  ✓  FR-02-P1-15: Error response has no token
+
+❏ API 1 - POST /api/login (FR-02) / Pass 2 - State Transitions / FR-02-P2-01 - 0 -> 1 failure without lock
+↳ FR-02-P2-01 [Setup] Register dedicated fixture
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 2ms]
+  ✓  FR-02-P2-01 [Setup]: Fixture registered (200)
+
+↳ FR-02-P2-01 [Step 1] 1st failed login
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 2ms]
+  ✓  FR-02-P2-01 [Step 1]: Status is 401
+  ✓  FR-02-P2-01 [Step 1]: Error response has no token
+
+↳ FR-02-P2-01 [Step 2] Valid login succeeds
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [200 OK, 667B, 1ms]
+  ✓  FR-02-P2-01 [Step 2]: Status code is 200
+  ✓  FR-02-P2-01 [Step 2]: Response contains JWT token and user object
+  3. FR-02-P2-01 [Step 2]: Sensitive fields (password, password_hash, reset_token) absent
+
+❏ API 1 - POST /api/login (FR-02) / Pass 2 - State Transitions / FR-02-P2-02 - 0 -> 2 failures below threshold
+↳ FR-02-P2-02 [Setup] Register dedicated fixture
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 2ms]
+  ✓  FR-02-P2-02 [Setup]: Fixture registered (200)
+
+↳ FR-02-P2-02 [Step 1] 1st failed login
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 1ms]
+  ✓  FR-02-P2-02 [Step 1]: Status is 401
+  ✓  FR-02-P2-02 [Step 1]: Error response has no token
+
+↳ FR-02-P2-02 [Step 2] 2nd failed login
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 2ms]
+  ✓  FR-02-P2-02 [Step 2]: Status is 401
+  ✓  FR-02-P2-02 [Step 2]: Error response has no token
+
+↳ FR-02-P2-02 [Step 3] Valid login still succeeds (per FR-02)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [403 Forbidden, 342B, 1ms]
+  4. FR-02-P2-02 [Step 3]: Status code is 200
+  5. FR-02-P2-02 [Step 3]: Response contains JWT token and user object
+  ✓  FR-02-P2-02 [Step 3]: Sensitive fields (password, password_hash, reset_token) absent
+
+❏ API 1 - POST /api/login (FR-02) / Pass 2 - State Transitions / FR-02-P2-03 / P2-04 / P2-05 - 3 failures trigger lockout & reject within window
+↳ FR-02-P2-03 [Setup] Register dedicated fixture
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 2ms]
+  ✓  FR-02-P2-03 [Setup]: Fixture registered (200)
+
+↳ FR-02-P2-03 [Step 1] 1st failed login
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 2ms]
+  ✓  FR-02-P2-03 [Step 1]: Status is 401
+  ✓  FR-02-P2-03 [Step 1]: Error response has no token
+
+↳ FR-02-P2-03 [Step 2] 2nd failed login
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 1ms]
+  ✓  FR-02-P2-03 [Step 2]: Status is 401
+  ✓  FR-02-P2-03 [Step 2]: Error response has no token
+
+↳ FR-02-P2-03 [Step 3] 3rd failed login
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [403 Forbidden, 342B, 1ms]
+  ✓  FR-02-P2-03 [Step 3]: Status is 401, 403
+  ✓  FR-02-P2-03 [Step 3]: Error response has no token
+
+↳ FR-02-P2-04 - Locked account rejects valid credentials (403)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [403 Forbidden, 342B, 1ms]
+  ✓  FR-02-P2-04: Status is 403
+  ✓  FR-02-P2-04: Error response has no token
+
+↳ FR-02-P2-05 - Locked account rejects 4th failed attempt (403)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [403 Forbidden, 342B, 1ms]
+  ✓  FR-02-P2-05: Status is 403
+  ✓  FR-02-P2-05: Error response has no token
+
+❏ API 1 - POST /api/login (FR-02) / Pass 2 - State Transitions / FR-02-P2-06 - Success resets failed-attempt counter
+↳ FR-02-P2-06 [Setup] Register dedicated fixture
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 2ms]
+  ✓  FR-02-P2-06 [Setup]: Fixture registered (200)
+
+↳ FR-02-P2-06 [Step 1] 1st fail
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 2ms]
+  ✓  FR-02-P2-06 [Step 1]: Status is 401
+  ✓  FR-02-P2-06 [Step 1]: Error response has no token
+
+↳ FR-02-P2-06 [Step 2] 2nd fail
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 1ms]
+  ✓  FR-02-P2-06 [Step 2]: Status is 401
+  ✓  FR-02-P2-06 [Step 2]: Error response has no token
+
+↳ FR-02-P2-06 [Step 3] Success resets counter
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [403 Forbidden, 342B, 1ms]
+  6. FR-02-P2-06 [Step 3]: Status code is 200
+  7. FR-02-P2-06 [Step 3]: Response contains JWT token and user object
+  ✓  FR-02-P2-06 [Step 3]: Sensitive fields (password, password_hash, reset_token) absent
+
+↳ FR-02-P2-06 [Step 4] 1st fail after reset
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [403 Forbidden, 342B, 1ms]
+  8. FR-02-P2-06 [Step 4]: Status is 401
+  ✓  FR-02-P2-06 [Step 4]: Error response has no token
+
+↳ FR-02-P2-06 [Step 5] 2nd fail after reset
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [403 Forbidden, 342B, 1ms]
+  9. FR-02-P2-06 [Step 5]: Status is 401
+  ✓  FR-02-P2-06 [Step 5]: Error response has no token
+
+↳ FR-02-P2-06 [Step 6] Final success
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [403 Forbidden, 342B, 2ms]
+ 10. FR-02-P2-06 [Step 6]: Status code is 200
+ 11. FR-02-P2-06 [Step 6]: Response contains JWT token and user object
+  ✓  FR-02-P2-06 [Step 6]: Sensitive fields (password, password_hash, reset_token) absent
+
+❏ API 1 - POST /api/login (FR-02) / Pass 2 - State Transitions / FR-02-P2-09 - Non-existent email failures do not lock valid user
+↳ FR-02-P2-09 [Setup] Register dedicated fixture
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 3ms]
+  ✓  FR-02-P2-09 [Setup]: Fixture registered (200)
+
+↳ FR-02-P2-09 [Step 1-3] Unknown email fail
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 1ms]
+  ✓  FR-02-P2-09 [Step 1]: Status is 401
+  ✓  FR-02-P2-09 [Step 1]: Error response has no token
+
+↳ FR-02-P2-09 [Step 4] Valid user unaffected
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [200 OK, 667B, 2ms]
+  ✓  FR-02-P2-09 [Step 4]: Status code is 200
+  ✓  FR-02-P2-09 [Step 4]: Response contains JWT token and user object
+ 12. FR-02-P2-09 [Step 4]: Sensitive fields (password, password_hash, reset_token) absent
+
+❏ API 1 - POST /api/login (FR-02) / Pass 3 - Security Testing (HTTP)
+↳ FR-02-P3-01 - Success response omits sensitive credential fields
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 2ms]
+  ✓  FR-02-P3-01: Status code is 200
+  ✓  FR-02-P3-01: Response contains JWT token and user object
+ 13. FR-02-P3-01: Sensitive fields (password, password_hash, reset_token) absent
+
+❏ API 1 - POST /api/login (FR-02) / Pass 3 - Security Testing (HTTP) / FR-02-P3-02 - Anti-enumeration error parity
+↳ FR-02-P3-02 [Step 1] Unknown email
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 1ms]
+  ✓  FR-02-P3-02 [Step 1]: Status is 401
+
+↳ FR-02-P3-02 [Step 2] Wrong password
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [403 Forbidden, 342B, 1ms]
+  ✓  FR-02-P3-02 [Step 2]: Status is 401 or 403
+  ✓  FR-02-P3-02 [Step 2]: Error message does not leak account existence
+
+❏ API 1 - POST /api/login (FR-02) / Pass 3 - Security Testing (HTTP) / FR-02-P3-03 - Issued customer JWT accepted by GET /api/users/me
+↳ FR-02-P3-03 [Step 1] Login as customer
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 2ms]
+  ✓  FR-02-P3-03 [Step 1]: Status code is 200
+  ✓  FR-02-P3-03 [Step 1]: Extract customer JWT token
+
+↳ FR-02-P3-03 [Step 2] GET /api/users/me
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  GET http://localhost:3000/api/users/me [200 OK, 452B, 3ms]
+  ✓  FR-02-P3-03 [Step 2]: Protected endpoint returns 200
+  ✓  FR-02-P3-03 [Step 2]: Returns JSON profile
+
+❏ API 1 - POST /api/login (FR-02) / Pass 3 - Security Testing (HTTP)
+↳ FR-02-P3-04 - Failed login never issues token
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 2ms]
+  ✓  FR-02-P3-04: Status is 401
+  ✓  FR-02-P3-04: Error response has no token
+
+❏ API 1 - POST /api/login (FR-02) / Pass 3 - Security Testing (HTTP) / FR-02-P3-05 - Customer token rejected by GET /api/admin/users (SEC-03)
+↳ FR-02-P3-05 [Step 1] Login as customer
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 2ms]
+  ✓  FR-02-P3-05 [Step 1]: Status is 200
+
+↳ FR-02-P3-05 [Step 2] GET /api/admin/users with customer token
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  GET http://localhost:3000/api/admin/users [200 OK, 1.56kB, 2ms]
+ 14. FR-02-P3-05 [Step 2]: Customer token must be rejected with 403 (SEC-03)
+
+❏ API 1 - POST /api/login (FR-02) / Pass 3 - Security Testing (HTTP) / FR-02-P3-06 - Admin token accepted by GET /api/admin/users
+↳ FR-02-P3-06 [Step 1] Login as admin
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 2ms]
+  ✓  FR-02-P3-06 [Step 1]: Status is 200
+
+↳ FR-02-P3-06 [Step 2] GET /api/admin/users with admin token
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  GET http://localhost:3000/api/admin/users [200 OK, 1.56kB, 2ms]
+  ✓  FR-02-P3-06 [Step 2]: Admin endpoint returns 200
+
+❏ API 1 - POST /api/login (FR-02) / Pass 3 - Security Testing (HTTP)
+↳ FR-02-P3-07 - Locked account error hygiene
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [403 Forbidden, 342B, 2ms]
+  ✓  FR-02-P3-07: Locked status is 403
+  ✓  FR-02-P3-07: No token or stack trace leaked
+
+❏ API 1 - POST /api/login (FR-02) / Pass 4 - Schema Validation
+↳ FR-02-P4-01 - Schema validation 200 root structure
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 2ms]
+  ✓  FR-02-P4-01: Status code is 200
+  ✓  FR-02-P4-01: Content-Type is application/json
+  ✓  FR-02-P4-01: Root has JWT token and non-null user object
+
+↳ FR-02-P4-02 - Schema excludes password and password_hash
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 1ms]
+  ✓  FR-02-P4-02: Status code is 200
+  ✓  FR-02-P4-02: Response contains JWT token and user object
+ 15. FR-02-P4-02: Sensitive fields (password, password_hash, reset_token) absent
+
+↳ FR-02-P4-03 - Schema validates user subfields
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 2ms]
+  ✓  FR-02-P4-03: Status code is 200
+  ✓  FR-02-P4-03: user subfields have valid types
+
+↳ FR-02-P4-04 - Schema validation for error response
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 1ms]
+  ✓  FR-02-P4-04: Status code is 401
+  ✓  FR-02-P4-04: Content-Type is application/json and error is string
+
+↳ FR-02-P4-05 - Extra role field in body does not elevate privilege
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 1ms]
+  ✓  FR-02-P4-05: Status is 200 or 400
+  ✓  FR-02-P4-05: If 200, user role remains user (no privilege escalation)
+
+↳ FR-02-P4-06 - Malformed JSON returns 400
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [400 Bad Request, 1.45kB, 2ms]
+  ✓  FR-02-P4-06: Malformed JSON returns 400
+  ✓  FR-02-P4-06: No token issued
+
+❏ API 1 - POST /api/login (FR-02) / Student Extensions (FR-02-EXT)
+↳ FR-02-EXT-01 - Type confusion with JSON array/object payload
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 2ms]
+  ✓  FR-02-EXT-01: Status is 400, 401
+  ✓  FR-02-EXT-01: Error response has no token
+
+↳ FR-02-EXT-02 - Leading/trailing whitespace and uppercase email
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 1ms]
+  ✓  FR-02-EXT-02: Status is 200, 401
+  ✓  FR-02-EXT-02: Error response has no token
+
+❏ API 1 - POST /api/login (FR-02) / Student Extensions (FR-02-EXT) / FR-02-EXT-03 - Concurrent failed login race condition check
+↳ FR-02-EXT-03 [Setup] Register dedicated fixture
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 2ms]
+  ✓  FR-02-EXT-03 [Setup]: Fixture registered (200)
+
+↳ FR-02-EXT-03 [Step 1] Burst attempt 1
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 1ms]
+  ✓  FR-02-EXT-03 [Step 1]: Status is 401
+  ✓  FR-02-EXT-03 [Step 1]: Error response has no token
+
+↳ FR-02-EXT-03 [Step 2] Burst attempt 2
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 1ms]
+  ✓  FR-02-EXT-03 [Step 2]: Status is 401
+  ✓  FR-02-EXT-03 [Step 2]: Error response has no token
+
+↳ FR-02-EXT-03 [Step 3] Burst attempt 3
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [403 Forbidden, 342B, 1ms]
+  ✓  FR-02-EXT-03 [Step 3]: Status is 401, 403
+  ✓  FR-02-EXT-03 [Step 3]: Error response has no token
+
+↳ FR-02-EXT-03 [Step 4] Verify locked after 3 failures (403)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [403 Forbidden, 342B, 2ms]
+  ✓  FR-02-EXT-03 [Step 4]: Status is 403
+  ✓  FR-02-EXT-03 [Step 4]: Error response has no token
+
+❏ API 1 - POST /api/login (FR-02) / Student Extensions (FR-02-EXT)
+↳ FR-02-EXT-04 - Defensive SQLi string input in email
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 1ms]
+  ✓  FR-02-EXT-04: Status is 401
+  ✓  FR-02-EXT-04: Error response has no token
+
+↳ FR-02-EXT-05 - Oversized payload length (10000 chars)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 2ms]
+  ✓  FR-02-EXT-05: Status is 400, 401, 413
+  ✓  FR-02-EXT-05: Error response has no token
+
+❏ API 1 - POST /api/login (FR-02) / Student Extensions (FR-02-EXT) / FR-02-EXT-06 - Response timing comparison (unknown vs wrong password)
+↳ FR-02-EXT-06 [Step 1] Unknown email timing
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [401 Unauthorized, 314B, 1ms]
+  ✓  FR-02-EXT-06 [Step 1]: Status is 401
+
+↳ FR-02-EXT-06 [Step 2] Existing email wrong password timing
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [403 Forbidden, 342B, 2ms]
+  ✓  FR-02-EXT-06 [Step 2]: Status is 401 or 403
+  ✓  FR-02-EXT-06 [Step 2]: Response time within normal threshold (< 1000ms)
+
+❏ API 2 - POST /api/apply-coupon (FR-09) / Setup
+↳ Setup - Login Customer
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 2ms]
+  ✓  Setup - Login Customer: Status is 200
+
+↳ Setup - Register Secondary User
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 3ms]
+  ✓  Setup - Register Secondary User: Registered (200) or already exists (500)
+
+↳ Setup - Login Secondary User
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [200 OK, 656B, 2ms]
+  ✓  Setup - Login Secondary User: Status is 200
+
+↳ Setup - Login Admin
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 1ms]
+  ✓  Setup - Login Admin: Status is 200
+
+↳ Setup - Seed Coupon VIP100
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/admin/coupons [500 Internal Server Error, 355B, 2ms]
+  ✓  Setup - Seed Coupon VIP100: Created (200) or already exists (500)
+
+↳ Setup - Seed Coupon EXPIRED
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/admin/coupons [500 Internal Server Error, 355B, 2ms]
+  ✓  Setup - Seed Coupon EXPIRED: Created (200) or already exists (500)
+
+↳ Setup - Seed Coupon FIXED_OVER
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 302B, 2ms]
+  ✓  Setup - Seed Coupon FIXED_OVER: Created (200) or already exists (500)
+
+↳ Setup - Create Coupon TEMP_DEL
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 302B, 3ms]
+  ✓  Setup - Create Coupon TEMP_DEL: Created (200) or already exists (500)
+
+↳ Setup - Delete Coupon TEMP_DEL
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  DELETE http://localhost:3000/api/admin/coupons/6 [200 OK, 295B, 3ms]
+  ✓  Setup - Delete Coupon TEMP_DEL: Status is 200
+
+↳ Setup - Fetch Coupon IDs (GET /api/coupons)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  GET http://localhost:3000/api/coupons [200 OK, 1.03kB, 2ms]
+  ✓  Setup - Fetch Coupon IDs: Status is 200
+
+↳ Setup - Register VIP100 Exhausted User
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 2ms]
+  ✓  Setup - Register VIP100 Exhausted User: Status is 200
+
+↳ Setup - Login VIP100 Exhausted User
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [200 OK, 670B, 2ms]
+  ✓  Setup - Login VIP100 Exhausted User: Status is 200
+
+↳ Setup - Seed VIP100 Usage 1/2 (POST /api/coupon-usage)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/coupon-usage [200 OK, 295B, 3ms]
+  ✓  Setup - Seed VIP100 Usage 1/2: Status is 200
+
+↳ Setup - Seed VIP100 Usage 2/2 (POST /api/coupon-usage)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/coupon-usage [200 OK, 295B, 2ms]
+  ✓  Setup - Seed VIP100 Usage 2/2: Status is 200
+
+↳ Setup - Register SAVE10 Exhausted User
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/register [200 OK, 317B, 1ms]
+  ✓  Setup - Register SAVE10 Exhausted User: Status is 200
+
+↳ Setup - Login SAVE10 Exhausted User
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [200 OK, 676B, 1ms]
+  ✓  Setup - Login SAVE10 Exhausted User: Status is 200
+
+↳ Setup - Seed SAVE10 Usage 1/1 (POST /api/coupon-usage)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/coupon-usage [200 OK, 295B, 2ms]
+  ✓  Setup - Seed SAVE10 Usage 1/1: Status is 200
+
+❏ API 2 - POST /api/apply-coupon (FR-09) / Pass 1 - Domain Partitions
+↳ FR-09-P1-01 - Áp dụng mã SAVE10 (percent) hợp lệ
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 2ms]
+  ✓  FR-09-P1-01: Status is 200
+ 16. FR-09-P1-01: SAVE10 10% discount_amount=50000, final_amount=450000
+
+↳ FR-09-P1-02 - Áp dụng mã BIGBUY (fixed) hợp lệ
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 399B, 13ms]
+  ✓  FR-09-P1-02: Status is 200
+  ✓  FR-09-P1-02: BIGBUY fixed discount_amount=50000, final_amount=550000
+
+↳ FR-09-P1-03 - Biên tại ngưỡng min_order_amount (300000) với SAVE10
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 374B, 1ms]
+ 17. FR-09-P1-03: Status is 200
+ 18. FR-09-P1-03: Boundary min_order_amount=300000 accepted
+
+↳ FR-09-P1-04 - Biên dưới ngưỡng min_order_amount (299999) với SAVE10
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 374B, 1ms]
+  ✓  FR-09-P1-04: Status is 400
+  ✓  FR-09-P1-04: Error field present
+
+↳ FR-09-P1-05 - Biên trên ngưỡng min_order_amount (300001) với SAVE10
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 2ms]
+  ✓  FR-09-P1-05: Status is 200
+ 19. FR-09-P1-05: Discount applied for 300001
+
+↳ FR-09-P1-06 - total_amount bằng 0
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 374B, 1ms]
+  ✓  FR-09-P1-06: Status is 400
+  ✓  FR-09-P1-06: Error field present
+
+↳ FR-09-P1-07 - total_amount âm (-100000)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 374B, 1ms]
+  ✓  FR-09-P1-07: Status is 400
+  ✓  FR-09-P1-07: Error field present
+
+↳ FR-09-P1-08 - Thiếu trường code
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 320B, 1ms]
+  ✓  FR-09-P1-08: Status is 400
+  ✓  FR-09-P1-08: Error field present
+
+↳ FR-09-P1-09 - Trường code rỗng
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 320B, 1ms]
+  ✓  FR-09-P1-09: Status is 400
+  ✓  FR-09-P1-09: Error field present
+
+↳ FR-09-P1-10 - Trường code là null
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 320B, 1ms]
+  ✓  FR-09-P1-10: Status is 400
+  ✓  FR-09-P1-10: Error field present
+
+↳ FR-09-P1-11 - Mã giảm giá không tồn tại
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [404 Not Found, 353B, 1ms]
+  ✓  FR-09-P1-11: Status is 404
+  ✓  FR-09-P1-11: Error field present
+
+↳ FR-09-P1-12 - Trường total_amount là null
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 374B, 1ms]
+  ✓  FR-09-P1-12: Status is 400
+  ✓  FR-09-P1-12: Error field present
+
+↳ FR-09-P1-13 - Trường total_amount sai kiểu chuỗi
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 374B, 1ms]
+  ✓  FR-09-P1-13: Status is 400
+  ✓  FR-09-P1-13: Error field present
+
+↳ FR-09-P1-14 - Trường user_id là null
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 1ms]
+ 20. FR-09-P1-14: Status is 400 when user_id missing/null
+ 21. FR-09-P1-14: Error field present
+
+↳ FR-09-P1-15 - Trường user_id sai kiểu chuỗi
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 3ms]
+ 22. FR-09-P1-15: Status is 400 for invalid user_id type
+ 23. FR-09-P1-15: Error field present
+
+❏ API 2 - POST /api/apply-coupon (FR-09) / Pass 2 - State Transitions
+↳ FR-09-P2-01 - Áp dụng mã SAVE10 đang hoạt động
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 1ms]
+  ✓  FR-09-P2-01: Status is 200
+ 24. FR-09-P2-01: Active coupon applied
+
+↳ FR-09-P2-02 - Áp dụng mã VIP100 dưới giới hạn max_uses_per_user
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 401B, 1ms]
+  ✓  FR-09-P2-02: Status is 200
+  ✓  FR-09-P2-02: VIP100 applied below usage limit
+
+↳ FR-09-P2-03 - Mã VIP100 đạt giới hạn lượt dùng (fixture used_count=2)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 354B, 1ms]
+  ✓  FR-09-P2-03: Status is 400 when usage limit reached
+  ✓  FR-09-P2-03: Error field present
+
+↳ FR-09-P2-04 - Mã SAVE10 dùng 1 lần đã đạt giới hạn (fixture used_count=1)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 354B, 2ms]
+  ✓  FR-09-P2-04: Status is 400 when single-use limit reached
+  ✓  FR-09-P2-04: Error field present
+
+↳ FR-09-P2-05 - Cô lập giới hạn lượt dùng theo từng user
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 2ms]
+  ✓  FR-09-P2-05: Status is 200
+ 25. FR-09-P2-05: Secondary user applies SAVE10 independently
+
+↳ FR-09-P2-06 - Mã giảm giá đã hết hạn (EXPIRED)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 320B, 1ms]
+  ✓  FR-09-P2-06: Status is 400 for expired coupon
+  ✓  FR-09-P2-06: Error field present
+
+↳ FR-09-P2-07 - Mã giảm giá ngừng hoạt động (is_active=0)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [404 Not Found, 353B, 1ms]
+  ✓  FR-09-P2-07: Status is 404 for inactive coupon
+  ✓  FR-09-P2-07: Error field present
+
+↳ FR-09-P2-08 - Mã giảm giá đã bị xóa
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [404 Not Found, 353B, 1ms]
+  ✓  FR-09-P2-08: Status is 404 for deleted coupon
+  ✓  FR-09-P2-08: Error field present
+
+↳ FR-09-P2-09 - Thất bại tiền điều kiện min_order_amount không làm mất lượt
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 374B, 1ms]
+  ✓  FR-09-P2-09: Status is 400
+  ✓  FR-09-P2-09: Error field present
+
+↳ FR-09-P2-10 - Tiền điều kiện chưa đăng nhập (thiếu Authorization)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 1ms]
+ 26. FR-09-P2-10: Status is 401 when unauthenticated
+ 27. FR-09-P2-10: Discount fields not returned
+
+❏ API 2 - POST /api/apply-coupon (FR-09) / Pass 3 - Security Testing
+↳ FR-09-P3-01 - Header Authorization Bearer với token rỗng
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 1ms]
+ 28. FR-09-P3-01: Status is 403 for empty Bearer token
+ 29. FR-09-P3-01: No discount returned
+
+↳ FR-09-P3-02 - JWT Token sai định dạng hoặc sai chữ ký
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 2ms]
+ 30. FR-09-P3-02: Status is 403 for malformed JWT
+ 31. FR-09-P3-02: Error field present
+
+↳ FR-09-P3-03 - JWT Token đã hết hạn
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 1ms]
+ 32. FR-09-P3-03: Status is 403 for expired JWT
+ 33. FR-09-P3-03: Expired token rejected
+
+↳ FR-09-P3-04 - Sai scheme xác thực (Basic thay vì Bearer)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 1ms]
+ 34. FR-09-P3-04: Status is 403 for Basic scheme
+ 35. FR-09-P3-04: Wrong scheme rejected
+
+↳ FR-09-P3-05 - IDOR user_id trong body khác với JWT
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 2ms]
+ 36. FR-09-P3-05: Status is 403 when user_id mismatches JWT
+ 37. FR-09-P3-05: Error field present
+
+↳ FR-09-P3-07 - Tài khoản customer hợp lệ được phép áp dụng mã
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 1ms]
+  ✓  FR-09-P3-07: Status is 200
+ 38. FR-09-P3-07: Customer receives expected discount
+
+↳ FR-09-P3-10 - Tối thiểu hóa dữ liệu phản hồi (Data Minimization)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 1ms]
+  ✓  FR-09-P3-10: Status is 200
+  ✓  FR-09-P3-10: No sensitive fields leaked
+
+↳ FR-09-P3-11 - Vệ sinh thông báo lỗi (Error Hygiene)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [404 Not Found, 353B, 1ms]
+  ✓  FR-09-P3-11: Status is 404
+  ✓  FR-09-P3-11: No stack trace or SQLite internals leaked
+
+↳ FR-09-P3-12 - Bảo toàn tính toán phía server (bỏ qua discount_amount giả lập)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 1ms]
+  ✓  FR-09-P3-12: Status is 200
+ 39. FR-09-P3-12: Server ignores client-supplied discount_amount
+
+❏ API 2 - POST /api/apply-coupon (FR-09) / Pass 4 - Schema Validation
+↳ FR-09-P4-01 - Cấu trúc JSON thành công (discount_amount, final_amount)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 1ms]
+  ✓  FR-09-P4-01: Status is 200 and JSON Content-Type
+  ✓  FR-09-P4-01: discount_amount and final_amount are numbers
+
+↳ FR-09-P4-02 - Bất biến số học và giá trị không âm
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 374B, 1ms]
+ 40. FR-09-P4-02: Status is 200
+ 41. FR-09-P4-02: Non-negative & arithmetic invariant holds
+
+↳ FR-09-P4-03 - Đảm bảo final_amount >= 0 khi discount_value > total_amount
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 401B, 2ms]
+  ✓  FR-09-P4-03: Status is 200
+ 42. FR-09-P4-03: final_amount must be >= 0
+
+↳ FR-09-P4-04 - Vắng mặt password và password_hash
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 1ms]
+  ✓  FR-09-P4-04: Status is 200
+  ✓  FR-09-P4-04: password and password_hash absent
+
+↳ FR-09-P4-05 - Cấu trúc JSON phản hồi lỗi
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [400 Bad Request, 320B, 1ms]
+  ✓  FR-09-P4-05: Status is 400
+  ✓  FR-09-P4-05: Error JSON has non-empty error string
+
+↳ FR-09-P4-06 - Kiểm tra các trường bổ sung trong phản hồi 200
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 1ms]
+  ✓  FR-09-P4-06: Status is 200
+  ✓  FR-09-P4-06: Documented and extra fields have valid types
+
+❏ API 2 - POST /api/apply-coupon (FR-09) / Student Extensions (FR-09-EXT)
+↳ FR-09-EXT-01 - Active IDOR Exploitation (User A dùng user_id của User B)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 2ms]
+ 43. FR-09-EXT-01: Should reject IDOR user_id mismatch with 403
+
+↳ FR-09-EXT-02 - Race Condition / Concurrency check trên mã dùng 1 lần
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 2ms]
+  ✓  FR-09-EXT-02: Single request baseline returns 200 or 400
+
+↳ FR-09-EXT-03 - Chuẩn hóa chữ thường & khoảng trắng (" save10 ")
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [404 Not Found, 353B, 2ms]
+  ✓  FR-09-EXT-03: Normalized or rejected cleanly (200 or 404)
+
+↳ FR-09-EXT-04 - Type Confusion với JSON Array ([500000]) trong total_amount
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 396B, 1ms]
+ 44. FR-09-EXT-04: Reject JSON array in total_amount with 400
+
+↳ FR-09-EXT-05 - Sai số dấu phẩy động IEEE 754 (300000.33)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 399B, 2ms]
+  ✓  FR-09-EXT-05: Status is 200
+ 45. FR-09-EXT-05: Floating point sum remains consistent
+
+↳ FR-09-EXT-06 - Kiểm tra chặn sàn final_amount >= 0 khi discount_value > total_amount
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/apply-coupon [200 OK, 401B, 2ms]
+  ✓  FR-09-EXT-06: Status is 200
+ 46. FR-09-EXT-06: final_amount must never be negative
+
+❏ API 3 - PUT /api/admin/orders/:id/status (FR-18) / 00 - Setup (Auth & Dynamic Order Fixtures)
+↳ Setup 01 - Admin Login
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 2ms]
+  ✓  Setup 01 - Admin Login - Status 200
+
+↳ Setup 02 - Customer Login
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 1ms]
+  ✓  Setup 02 - Customer Login - Status 200
+
+↳ Setup - Create Order (orderPendingId)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 2ms]
+  ✓  Setup orderPendingId - Checkout 200
+
+↳ Setup - Create Order (orderPendingCancelId)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 2ms]
+  ✓  Setup orderPendingCancelId - Checkout 200
+
+↳ Setup - Create Order (orderPendingSelfId)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 2ms]
+  ✓  Setup orderPendingSelfId - Checkout 200
+
+↳ Setup - Create Order (orderLifecycleId)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 3ms]
+  ✓  Setup orderLifecycleId - Checkout 200
+
+↳ Setup - Create Order (orderPendingCancel2Id)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 3ms]
+  ✓  Setup orderPendingCancel2Id - Checkout 200
+
+↳ Setup - Create Order (orderPendingJump1Id)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 2ms]
+  ✓  Setup orderPendingJump1Id - Checkout 200
+
+↳ Setup - Create Order (orderPendingJump2Id)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 3ms]
+  ✓  Setup orderPendingJump2Id - Checkout 200
+
+↳ Setup - Create Order (orderPendingDataMinId)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 2ms]
+  ✓  Setup orderPendingDataMinId - Checkout 200
+
+↳ Setup - Create Order (orderPendingSchema1Id)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 2ms]
+  ✓  Setup orderPendingSchema1Id - Checkout 200
+
+↳ Setup - Create Order (orderPendingSchema2Id)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 3ms]
+  ✓  Setup orderPendingSchema2Id - Checkout 200
+
+↳ Setup - Create Order (orderPendingSchema3Id)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 2ms]
+  ✓  Setup orderPendingSchema3Id - Checkout 200
+
+↳ Setup - Create Order (orderPendingSchema4Id)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 3ms]
+  ✓  Setup orderPendingSchema4Id - Checkout 200
+
+↳ Setup - Create Order (extPendingOrderId)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 2ms]
+  ✓  Setup extPendingOrderId - Checkout 200
+
+↳ Setup - Create Order (extCustomerEscalationOrderId)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 3ms]
+  ✓  Setup extCustomerEscalationOrderId - Checkout 200
+
+↳ Setup - Create Order (orderConfirmedId)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 2ms]
+  ✓  Setup orderConfirmedId - Checkout 200
+
+↳ Setup - Create Order (orderConfirmedCancelId)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 2ms]
+  ✓  Setup orderConfirmedCancelId - Checkout 200
+
+↳ Setup - Create Order (orderConfirmedJumpId)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 2ms]
+  ✓  Setup orderConfirmedJumpId - Checkout 200
+
+↳ Setup - Create Order (orderConfirmedBackId)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 2ms]
+  ✓  Setup orderConfirmedBackId - Checkout 200
+
+↳ Setup - Create Order (orderShippingId)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
+  ✓  Setup orderShippingId - Checkout 200
+
+↳ Setup - Create Order (orderShippingBackId)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 2ms]
+  ✓  Setup orderShippingBackId - Checkout 200
+
+↳ Setup - Create Order (orderDeliveredId)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 2ms]
+  ✓  Setup orderDeliveredId - Checkout 200
+
+↳ Setup - Create Order (orderCanceledId)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 3ms]
+  ✓  Setup orderCanceledId - Checkout 200
+
+↳ Setup - Create Order (extCanceledOrderId)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 2ms]
+  ✓  Setup extCanceledOrderId - Checkout 200
+
+↳ Setup - Advance orderConfirmedId -> confirmed
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/15/status [200 OK, 301B, 3ms]
+  ✓  Setup orderConfirmedId -> confirmed (200)
+
+↳ Setup - Advance orderConfirmedCancelId -> confirmed
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/16/status [200 OK, 301B, 3ms]
+  ✓  Setup orderConfirmedCancelId -> confirmed (200)
+
+↳ Setup - Advance orderConfirmedJumpId -> confirmed
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/17/status [200 OK, 301B, 2ms]
+  ✓  Setup orderConfirmedJumpId -> confirmed (200)
+
+↳ Setup - Advance orderConfirmedBackId -> confirmed
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/18/status [200 OK, 301B, 3ms]
+  ✓  Setup orderConfirmedBackId -> confirmed (200)
+
+↳ Setup - Advance orderShippingId -> confirmed
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/19/status [200 OK, 301B, 3ms]
+  ✓  Setup orderShippingId -> confirmed (200)
+
+↳ Setup - Advance orderShippingId -> shipping
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/19/status [200 OK, 301B, 3ms]
+  ✓  Setup orderShippingId -> shipping (200)
+
+↳ Setup - Advance orderShippingBackId -> confirmed
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/20/status [200 OK, 301B, 2ms]
+  ✓  Setup orderShippingBackId -> confirmed (200)
+
+↳ Setup - Advance orderShippingBackId -> shipping
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/20/status [200 OK, 301B, 2ms]
+  ✓  Setup orderShippingBackId -> shipping (200)
+
+↳ Setup - Advance orderDeliveredId -> confirmed
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/21/status [200 OK, 301B, 2ms]
+  ✓  Setup orderDeliveredId -> confirmed (200)
+
+↳ Setup - Advance orderDeliveredId -> shipping
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/21/status [200 OK, 301B, 2ms]
+  ✓  Setup orderDeliveredId -> shipping (200)
+
+↳ Setup - Advance orderDeliveredId -> delivered
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/21/status [200 OK, 301B, 3ms]
+  ✓  Setup orderDeliveredId -> delivered (200)
+
+↳ Setup - Advance orderCanceledId -> canceled
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/22/status [200 OK, 301B, 2ms]
+  ✓  Setup orderCanceledId -> canceled (200)
+
+↳ Setup - Advance extCanceledOrderId -> canceled
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/23/status [200 OK, 301B, 3ms]
+  ✓  Setup extCanceledOrderId -> canceled (200)
+
+❏ API 3 - PUT /api/admin/orders/:id/status (FR-18) / Pass 1 - Domain Partitions (Audited)
+↳ FR-18-P1-01 - Valid status confirmed
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/1/status [200 OK, 301B, 3ms]
+  ✓  FR-18-P1-01 - Status code is 200
+
+↳ FR-18-P1-02 - Valid status shipping
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/15/status [200 OK, 301B, 3ms]
+  ✓  FR-18-P1-02 - Status code is 200
+
+↳ FR-18-P1-03 - Valid status delivered
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/19/status [200 OK, 301B, 2ms]
+  ✓  FR-18-P1-03 - Status code is 200
+
+↳ FR-18-P1-04 - Valid status canceled
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/2/status [200 OK, 301B, 2ms]
+  ✓  FR-18-P1-04 - Status code is 200
+
+↳ FR-18-P1-05 - Self transition pending -> pending
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/3/status [400 Bad Request, 336B, 1ms]
+  ✓  FR-18-P1-05 - Status code is 400
+  ┌
+  │ 'Using "data" is deprecated. Use "pm.iterationData" in
+  │ stead.'
+  └
+ 47. FR-18-P1-05 - Error JSON has non-empty error field
+
+↳ FR-18-P1-06 - Out-of-enum status processing
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/3/status [400 Bad Request, 339B, 1ms]
+  ✓  FR-18-P1-06 - Status code is 400
+  ┌
+  │ 'Using "data" is deprecated. Use "pm.iterationData" in
+  │ stead.'
+  └
+ 48. FR-18-P1-06 - Error JSON has non-empty error field
+
+↳ FR-18-P1-07 - Uppercase status CONFIRMED
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/3/status [400 Bad Request, 338B, 1ms]
+  ✓  FR-18-P1-07 - Status code is 400
+  ┌
+  │ 'Using "data" is deprecated. Use "pm.iterationData" in
+  │ stead.'
+  └
+ 49. FR-18-P1-07 - Error JSON has non-empty error field
+
+↳ FR-18-P1-08 - Missing status field
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/3/status [400 Bad Request, 338B, 1ms]
+  ✓  FR-18-P1-08 - Status code is 400
+  ┌
+  │ 'Using "data" is deprecated. Use "pm.iterationData" in
+  │ stead.'
+  └
+ 50. FR-18-P1-08 - Error JSON has non-empty error field
+
+↳ FR-18-P1-09 - Null status field
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/3/status [400 Bad Request, 333B, 2ms]
+  ✓  FR-18-P1-09 - Status code is 400
+  ┌
+  │ 'Using "data" is deprecated. Use "pm.iterationData" in
+  │ stead.'
+  └
+ 51. FR-18-P1-09 - Error JSON has non-empty error field
+
+↳ FR-18-P1-10 - Empty status string
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/3/status [400 Bad Request, 329B, 2ms]
+  ✓  FR-18-P1-10 - Status code is 400
+  ┌
+  │ 'Using "data" is deprecated. Use "pm.iterationData" in
+  │ stead.'
+  └
+ 52. FR-18-P1-10 - Error JSON has non-empty error field
+
+↳ FR-18-P1-11 - Wrong type for status (number)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/3/status [400 Bad Request, 332B, 2ms]
+  ✓  FR-18-P1-11 - Status code is 400
+  ┌
+  │ 'Using "data" is deprecated. Use "pm.iterationData" in
+  │ stead.'
+  └
+ 53. FR-18-P1-11 - Error JSON has non-empty error field
+
+↳ FR-18-P1-12 - Non-existent order id 999999
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/999999/status [404 Not Found, 301B, 1ms]
+  ✓  FR-18-P1-12 - Status code is 404
+  ┌
+  │ 'Using "data" is deprecated. Use "pm.iterationData" in
+  │ stead.'
+  └
+ 54. FR-18-P1-12 - Error JSON has non-empty error field
+
+↳ FR-18-P1-13 - Boundary order id 0
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/0/status [404 Not Found, 301B, 1ms]
+  ✓  FR-18-P1-13 - Status code is 404
+  ┌
+  │ 'Using "data" is deprecated. Use "pm.iterationData" in
+  │ stead.'
+  └
+ 55. FR-18-P1-13 - Error JSON has non-empty error field
+
+↳ FR-18-P1-14 - Negative order id -1
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/-1/status [404 Not Found, 301B, 2ms]
+  ✓  FR-18-P1-14 - Status code is 404
+  ┌
+  │ 'Using "data" is deprecated. Use "pm.iterationData" in
+  │ stead.'
+  └
+ 56. FR-18-P1-14 - Error JSON has non-empty error field
+
+↳ FR-18-P1-15 - Non-numeric order id abc
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/abc/status [404 Not Found, 301B, 1ms]
+  ✓  FR-18-P1-15 - Status code is 404
+  ┌
+  │ 'Using "data" is deprecated. Use "pm.iterationData" in
+  │ stead.'
+  └
+ 57. FR-18-P1-15 - Error JSON has non-empty error field
+
+❏ API 3 - PUT /api/admin/orders/:id/status (FR-18) / Pass 2 - State Transitions (Audited)
+↳ FR-18-P2-01 (Step 1) - Lifecycle pending -> confirmed
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/4/status [200 OK, 301B, 3ms]
+  ✓  FR-18-P2-01 (Step 1) - Status code is 200
+
+↳ FR-18-P2-01 (Step 2) - Lifecycle confirmed -> shipping
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/4/status [200 OK, 301B, 3ms]
+  ✓  FR-18-P2-01 (Step 2) - Status code is 200
+
+↳ FR-18-P2-01 (Step 3) - Lifecycle shipping -> delivered
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/4/status [200 OK, 301B, 2ms]
+  ✓  FR-18-P2-01 (Step 3) - Status code is 200
+
+↳ FR-18-P2-02 - Valid cancel pending -> canceled
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/5/status [200 OK, 301B, 2ms]
+  ✓  FR-18-P2-02 - Status code is 200
+
+↳ FR-18-P2-03 - Valid cancel confirmed -> canceled
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/16/status [200 OK, 301B, 2ms]
+  ✓  FR-18-P2-03 - Status code is 200
+
+↳ FR-18-P2-04 - Invalid jump pending -> delivered
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/6/status [400 Bad Request, 338B, 2ms]
+  ✓  FR-18-P2-04 - Status code is 400
+  ┌
+  │ 'Using "data" is deprecated. Use "pm.iterationData" in
+  │ stead.'
+  └
+ 58. FR-18-P2-04 - Error JSON has non-empty error field
+
+↳ FR-18-P2-05 - Invalid jump pending -> shipping
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/7/status [400 Bad Request, 337B, 1ms]
+  ✓  FR-18-P2-05 - Status code is 400
+  ┌
+  │ 'Using "data" is deprecated. Use "pm.iterationData" in
+  │ stead.'
+  └
+ 59. FR-18-P2-05 - Error JSON has non-empty error field
+
+↳ FR-18-P2-06 - Invalid jump confirmed -> delivered
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/17/status [400 Bad Request, 340B, 1ms]
+  ✓  FR-18-P2-06 - Status code is 400
+  ┌
+  │ 'Using "data" is deprecated. Use "pm.iterationData" in
+  │ stead.'
+  └
+ 60. FR-18-P2-06 - Error JSON has non-empty error field
+
+↳ FR-18-P2-07 - Invalid backward shipping -> confirmed
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/20/status [400 Bad Request, 339B, 1ms]
+  ✓  FR-18-P2-07 - Status code is 400
+  ┌
+  │ 'Using "data" is deprecated. Use "pm.iterationData" in
+  │ stead.'
+  └
+ 61. FR-18-P2-07 - Error JSON has non-empty error field
+
+↳ FR-18-P2-08 - Invalid backward confirmed -> pending
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/18/status [400 Bad Request, 338B, 1ms]
+  ✓  FR-18-P2-08 - Status code is 400
+  ┌
+  │ 'Using "data" is deprecated. Use "pm.iterationData" in
+  │ stead.'
+  └
+ 62. FR-18-P2-08 - Error JSON has non-empty error field
+
+↳ FR-18-P2-09 - Terminal delivered -> canceled
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/21/status [400 Bad Request, 339B, 2ms]
+  ✓  FR-18-P2-09 - Status code is 400
+  ┌
+  │ 'Using "data" is deprecated. Use "pm.iterationData" in
+  │ stead.'
+  └
+ 63. FR-18-P2-09 - Error JSON has non-empty error field
+
+↳ FR-18-P2-10 - Terminal canceled -> confirmed
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/22/status [400 Bad Request, 339B, 2ms]
+  ✓  FR-18-P2-10 - Status code is 400
+  ┌
+  │ 'Using "data" is deprecated. Use "pm.iterationData" in
+  │ stead.'
+  └
+ 64. FR-18-P2-10 - Error JSON has non-empty error field
+
+❏ API 3 - PUT /api/admin/orders/:id/status (FR-18) / Pass 3 - Security Testing (Audited HTTP)
+↳ FR-18-P3-01 - Missing Authorization header (SEC-02)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/3/status [401 Unauthorized, 301B, 1ms]
+  ✓  FR-18-P3-01 - Status code is 401
+
+↳ FR-18-P3-02 - Empty Bearer token (SEC-02)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/3/status [401 Unauthorized, 301B, 1ms]
+ 65. FR-18-P3-02 - Status code is 403
+
+↳ FR-18-P3-03 - Missing Bearer prefix (SEC-02)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/3/status [401 Unauthorized, 301B, 1ms]
+  ✓  FR-18-P3-03 - Status code is 401
+
+↳ FR-18-P3-04 - Malformed/invalid JWT signature (SEC-02)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/3/status [403 Forbidden, 295B, 1ms]
+  ✓  FR-18-P3-04 - Status code is 403
+
+↳ FR-18-P3-05 - Expired Admin JWT (SEC-02)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/3/status [403 Forbidden, 295B, 1ms]
+  ✓  FR-18-P3-05 - Status code is 403
+
+↳ FR-18-P3-06 - Customer role forbidden (SEC-03 / FR-12)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/3/status [200 OK, 301B, 2ms]
+ 66. FR-18-P3-06 - Status code is 403
+
+↳ FR-18-P3-07 - Customer owner forbidden on Admin API (SEC-03 / FR-12)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/3/status [400 Bad Request, 340B, 2ms]
+ 67. FR-18-P3-07 - Status code is 403
+
+↳ FR-18-P3-08 - Non-admin role token forbidden (SEC-03 / FR-12)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/3/status [400 Bad Request, 340B, 2ms]
+ 68. FR-18-P3-08 - Status code is 403
+
+↳ FR-18-P3-11 - Error hygiene on invalid-id (no stack/SQL leak)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/invalid-id/status [404 Not Found, 301B, 3ms]
+  ✓  FR-18-P3-11 - Status code is 404
+  ✓  FR-18-P3-11 - No stack trace or SQL leak
+
+↳ FR-18-P3-12 - No sensitive fields in 200 response (SEC-01)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/8/status [200 OK, 301B, 2ms]
+  ✓  FR-18-P3-12 - Status code is 200
+  ✓  FR-18-P3-12 - No password or resetToken leaked
+
+❏ API 3 - PUT /api/admin/orders/:id/status (FR-18) / Pass 4 - Schema Validation (Audited)
+↳ FR-18-P4-01 - 200 response is JSON object
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/9/status [200 OK, 301B, 3ms]
+  ✓  FR-18-P4-01 - Status code is 200
+  ✓  FR-18-P4-01 - Content-Type is application/json
+  ┌
+  │ 'Using "data" is deprecated. Use "pm.iterationData" in
+  │ stead.'
+  └
+  ✓  FR-18-P4-01 - Body is JSON object
+
+↳ FR-18-P4-02 (Step 1) - Update status for DB reflection check
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/10/status [200 OK, 301B, 2ms]
+  ✓  FR-18-P4-02 (Step 1) - Status code is 200
+
+↳ FR-18-P4-02 (Step 2) (Verify DB State) - Verify updated status in GET /api/admin/orders
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  GET http://localhost:3000/api/admin/orders [200 OK, 4.36kB, 2ms]
+  ✓  FR-18-P4-02 (Step 2) - GET /api/admin/orders returns 200
+  ✓  FR-18-P4-02 (Step 2) - Order status in DB is confirmed
+
+↳ FR-18-P4-03 - 200 schema excludes sensitive fields
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/11/status [200 OK, 301B, 2ms]
+  ✓  FR-18-P4-03 - Status code is 200
+  ✓  FR-18-P4-03 - Sensitive fields absent
+
+↳ FR-18-P4-04 - 400 error JSON schema
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/3/status [400 Bad Request, 340B, 2ms]
+  ✓  FR-18-P4-04 - Status code is 400
+  ┌
+  │ 'Using "data" is deprecated. Use "pm.iterationData" in
+  │ stead.'
+  └
+ 69. FR-18-P4-04 - Error JSON has non-empty error field
+
+↳ FR-18-P4-05 - 403 error JSON schema
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/3/status [400 Bad Request, 340B, 2ms]
+ 70. FR-18-P4-05 - Status code is 403
+  ┌
+  │ 'Using "data" is deprecated. Use "pm.iterationData" in
+  │ stead.'
+  └
+ 71. FR-18-P4-05 - Error JSON has non-empty error field
+
+↳ FR-18-P4-06 - 200 response exact message schema
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/12/status [200 OK, 301B, 2ms]
+  ✓  FR-18-P4-06 - Status code is 200
+  ┌
+  │ 'Using "data" is deprecated. Use "pm.iterationData" in
+  │ stead.'
+  └
+ 72. FR-18-P4-06 - Body has string message
+
+❏ API 3 - PUT /api/admin/orders/:id/status (FR-18) / Extensions - Student-Authored Cases (FR-18-EXT-01 to 06)
+↳ FR-18-EXT-01 (Step 1) - State-machine bypass pending -> delivered
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/13/status [400 Bad Request, 338B, 2ms]
+  ✓  FR-18-EXT-01 (Step 1) - Status code is 400
+  ┌
+  │ 'Using "data" is deprecated. Use "pm.iterationData" in
+  │ stead.'
+  └
+ 73. FR-18-EXT-01 - Error JSON has non-empty error field
+
+↳ FR-18-EXT-01 (Step 2) (Verify DB State) - Confirm order stayed pending
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  GET http://localhost:3000/api/admin/orders [200 OK, 4.37kB, 2ms]
+  ✓  FR-18-EXT-01 (Step 2) - GET /api/admin/orders returns 200
+  ✓  FR-18-EXT-01 (Step 2) - Order status in DB is pending
+
+↳ FR-18-EXT-02 - Terminal canceled -> delivered must be rejected (FR-10)
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/23/status [200 OK, 301B, 3ms]
+ 74. FR-18-EXT-02 - Status code is 400
+  ┌
+  │ 'Using "data" is deprecated. Use "pm.iterationData" in
+  │ stead.'
+  └
+ 75. FR-18-EXT-02 - Error JSON has non-empty error field
+
+↳ FR-18-EXT-03 (Step 1) - Customer JWT vertical privilege escalation
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/14/status [200 OK, 301B, 3ms]
+ 76. FR-18-EXT-03 (Step 1) - Status code is 403
+
+↳ FR-18-EXT-03 (Step 2) (Verify DB State) - Confirm order stayed pending after customer attempt
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  GET http://localhost:3000/api/admin/orders [200 OK, 4.37kB, 2ms]
+  ✓  FR-18-EXT-03 (Step 2) - GET /api/admin/orders returns 200
+ 77. FR-18-EXT-03 (Step 2) - Order status in DB is pending
+
+↳ FR-18-EXT-04 - Type confusion: status as JSON array
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/13/status [400 Bad Request, 338B, 2ms]
+  ✓  FR-18-EXT-04 - Status code is 400
+  ┌
+  │ 'Using "data" is deprecated. Use "pm.iterationData" in
+  │ stead.'
+  └
+ 78. FR-18-EXT-04 - Error JSON has non-empty error field
+
+↳ FR-18-EXT-05 - Whitespace & uppercase status " CONFIRMED "
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/13/status [400 Bad Request, 340B, 2ms]
+  ✓  FR-18-EXT-05 - Status code is 400
+  ┌
+  │ 'Using "data" is deprecated. Use "pm.iterationData" in
+  │ stead.'
+  └
+ 79. FR-18-EXT-05 - Error JSON has non-empty error field
+
+↳ FR-18-EXT-06 - SQLi string in :id parameter
+  ┌
+  │ 'X-Student-Id:', '23120367'
+  └
+  PUT http://localhost:3000/api/admin/orders/1%20OR%201=1/status [404 Not Found, 301B, 1ms]
+  ✓  FR-18-EXT-06 - Status code is 404
+  ┌
+  │ 'Using "data" is deprecated. Use "pm.iterationData" in
+  │ stead.'
+  └
+ 80. FR-18-EXT-06 - Error JSON has non-empty error field
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │             220 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │             220 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │             230 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │             361 │              80 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 3.2s                                    │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 35.48kB (approx)                       │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 1ms [min: 1ms, max: 25ms, s.d.: 1ms] │
+└─────────────────────────────────────────────────────────────┘
+
+   #  failure         detail                                                                                                                                                                                                               
+                                                                                                                                                                                                                                           
+ 01.  AssertionError  FR-02-P1-01: Sensitive fields (password, password_hash, reset_token) absent                                                                                                                                          
+                      expected { id: 2, name: 'Test User', …(8) } to not have property 'password'                                                                                                                                          
+                      at assertion:2 in test-script                                                                                                                                                                                        
+                      inside "API 1 - POST /api/login (FR-02) / Pass 1 - Domain Partitions / FR-02-P1-01 - Valid customer login"                                                                                                           
+                                                                                                                                                                                                                                           
+ 02.  AssertionError  FR-02-P1-02: Sensitive fields (password, password_hash, reset_token) absent                                                                                                                                          
+                      expected { id: 1, name: 'Admin User', …(8) } to not have property 'password'                                                                                                                                         
+                      at assertion:2 in test-script                                                                                                                                                                                        
+                      inside "API 1 - POST /api/login (FR-02) / Pass 1 - Domain Partitions / FR-02-P1-02 - Valid admin login"                                                                                                              
+                                                                                                                                                                                                                                           
+ 03.  AssertionError  FR-02-P2-01 [Step 2]: Sensitive fields (password, password_hash, reset_token) absent                                                                                                                                 
+                      expected { id: 4, …(9) } to not have property 'password'                                                                                                                                                             
+                      at assertion:2 in test-script                                                                                                                                                                                        
+                      inside "API 1 - POST /api/login (FR-02) / Pass 2 - State Transitions / FR-02-P2-01 - 0 -> 1 failure without lock / FR-02-P2-01 [Step 2] Valid login succeeds"                                                        
+                                                                                                                                                                                                                                           
+ 04.  AssertionError  FR-02-P2-02 [Step 3]: Status code is 200                                                                                                                                                                             
+                      expected response to have status code 200 but got 403                                                                                                                                                                
+                      at assertion:0 in test-script                                                                                                                                                                                        
+                      inside "API 1 - POST /api/login (FR-02) / Pass 2 - State Transitions / FR-02-P2-02 - 0 -> 2 failures below threshold / FR-02-P2-02 [Step 3] Valid login still succeeds (per FR-02)"                                  
+                                                                                                                                                                                                                                           
+ 05.  AssertionError  FR-02-P2-02 [Step 3]: Response contains JWT token and user object                                                                                                                                                    
+                      expected undefined to be a string                                                                                                                                                                                    
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 1 - POST /api/login (FR-02) / Pass 2 - State Transitions / FR-02-P2-02 - 0 -> 2 failures below threshold / FR-02-P2-02 [Step 3] Valid login still succeeds (per FR-02)"                                  
+                                                                                                                                                                                                                                           
+ 06.  AssertionError  FR-02-P2-06 [Step 3]: Status code is 200                                                                                                                                                                             
+                      expected response to have status code 200 but got 403                                                                                                                                                                
+                      at assertion:0 in test-script                                                                                                                                                                                        
+                      inside "API 1 - POST /api/login (FR-02) / Pass 2 - State Transitions / FR-02-P2-06 - Success resets failed-attempt counter / FR-02-P2-06 [Step 3] Success resets counter"                                            
+                                                                                                                                                                                                                                           
+ 07.  AssertionError  FR-02-P2-06 [Step 3]: Response contains JWT token and user object                                                                                                                                                    
+                      expected undefined to be a string                                                                                                                                                                                    
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 1 - POST /api/login (FR-02) / Pass 2 - State Transitions / FR-02-P2-06 - Success resets failed-attempt counter / FR-02-P2-06 [Step 3] Success resets counter"                                            
+                                                                                                                                                                                                                                           
+ 08.  AssertionError  FR-02-P2-06 [Step 4]: Status is 401                                                                                                                                                                                  
+                      expected [ 401 ] to include 403                                                                                                                                                                                      
+                      at assertion:0 in test-script                                                                                                                                                                                        
+                      inside "API 1 - POST /api/login (FR-02) / Pass 2 - State Transitions / FR-02-P2-06 - Success resets failed-attempt counter / FR-02-P2-06 [Step 4] 1st fail after reset"                                              
+                                                                                                                                                                                                                                           
+ 09.  AssertionError  FR-02-P2-06 [Step 5]: Status is 401                                                                                                                                                                                  
+                      expected [ 401 ] to include 403                                                                                                                                                                                      
+                      at assertion:0 in test-script                                                                                                                                                                                        
+                      inside "API 1 - POST /api/login (FR-02) / Pass 2 - State Transitions / FR-02-P2-06 - Success resets failed-attempt counter / FR-02-P2-06 [Step 5] 2nd fail after reset"                                              
+                                                                                                                                                                                                                                           
+ 10.  AssertionError  FR-02-P2-06 [Step 6]: Status code is 200                                                                                                                                                                             
+                      expected response to have status code 200 but got 403                                                                                                                                                                
+                      at assertion:0 in test-script                                                                                                                                                                                        
+                      inside "API 1 - POST /api/login (FR-02) / Pass 2 - State Transitions / FR-02-P2-06 - Success resets failed-attempt counter / FR-02-P2-06 [Step 6] Final success"                                                     
+                                                                                                                                                                                                                                           
+ 11.  AssertionError  FR-02-P2-06 [Step 6]: Response contains JWT token and user object                                                                                                                                                    
+                      expected undefined to be a string                                                                                                                                                                                    
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 1 - POST /api/login (FR-02) / Pass 2 - State Transitions / FR-02-P2-06 - Success resets failed-attempt counter / FR-02-P2-06 [Step 6] Final success"                                                     
+                                                                                                                                                                                                                                           
+ 12.  AssertionError  FR-02-P2-09 [Step 4]: Sensitive fields (password, password_hash, reset_token) absent                                                                                                                                 
+                      expected { id: 8, …(9) } to not have property 'password'                                                                                                                                                             
+                      at assertion:2 in test-script                                                                                                                                                                                        
+                      inside "API 1 - POST /api/login (FR-02) / Pass 2 - State Transitions / FR-02-P2-09 - Non-existent email failures do not lock valid user / FR-02-P2-09 [Step 4] Valid user unaffected"                                
+                                                                                                                                                                                                                                           
+ 13.  AssertionError  FR-02-P3-01: Sensitive fields (password, password_hash, reset_token) absent                                                                                                                                          
+                      expected { id: 2, name: 'Test User', …(8) } to not have property 'password'                                                                                                                                          
+                      at assertion:2 in test-script                                                                                                                                                                                        
+                      inside "API 1 - POST /api/login (FR-02) / Pass 3 - Security Testing (HTTP) / FR-02-P3-01 - Success response omits sensitive credential fields"                                                                       
+                                                                                                                                                                                                                                           
+ 14.  AssertionError  FR-02-P3-05 [Step 2]: Customer token must be rejected with 403 (SEC-03)                                                                                                                                              
+                      expected response to have status code 403 but got 200                                                                                                                                                                
+                      at assertion:0 in test-script                                                                                                                                                                                        
+                      inside "API 1 - POST /api/login (FR-02) / Pass 3 - Security Testing (HTTP) / FR-02-P3-05 - Customer token rejected by GET /api/admin/users (SEC-03) / FR-02-P3-05 [Step 2] GET /api/admin/users with customer token" 
+                                                                                                                                                                                                                                           
+ 15.  AssertionError  FR-02-P4-02: Sensitive fields (password, password_hash, reset_token) absent                                                                                                                                          
+                      expected { id: 2, name: 'Test User', …(8) } to not have property 'password'                                                                                                                                          
+                      at assertion:2 in test-script                                                                                                                                                                                        
+                      inside "API 1 - POST /api/login (FR-02) / Pass 4 - Schema Validation / FR-02-P4-02 - Schema excludes password and password_hash"                                                                                     
+                                                                                                                                                                                                                                           
+ 16.  AssertionError  FR-09-P1-01: SAVE10 10% discount_amount=50000, final_amount=450000                                                                                                                                                   
+                      expected -4500000 to deeply equal 50000                                                                                                                                                                              
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 2 - POST /api/apply-coupon (FR-09) / Pass 1 - Domain Partitions / FR-09-P1-01 - Áp dụng mã SAVE10 (percent) hợp lệ"                                                                                      
+                                                                                                                                                                                                                                           
+ 17.  AssertionError  FR-09-P1-03: Status is 200                                                                                                                                                                                           
+                      expected response to have status code 200 but got 400                                                                                                                                                                
+                      at assertion:0 in test-script                                                                                                                                                                                        
+                      inside "API 2 - POST /api/apply-coupon (FR-09) / Pass 1 - Domain Partitions / FR-09-P1-03 - Biên tại ngưỡng min_order_amount (300000) với SAVE10"                                                                    
+                                                                                                                                                                                                                                           
+ 18.  AssertionError  FR-09-P1-03: Boundary min_order_amount=300000 accepted                                                                                                                                                               
+                      expected undefined to deeply equal 30000                                                                                                                                                                             
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 2 - POST /api/apply-coupon (FR-09) / Pass 1 - Domain Partitions / FR-09-P1-03 - Biên tại ngưỡng min_order_amount (300000) với SAVE10"                                                                    
+                                                                                                                                                                                                                                           
+ 19.  AssertionError  FR-09-P1-05: Discount applied for 300001                                                                                                                                                                             
+                      expected -2700009 to be above +0                                                                                                                                                                                     
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 2 - POST /api/apply-coupon (FR-09) / Pass 1 - Domain Partitions / FR-09-P1-05 - Biên trên ngưỡng min_order_amount (300001) với SAVE10"                                                                   
+                                                                                                                                                                                                                                           
+ 20.  AssertionError  FR-09-P1-14: Status is 400 when user_id missing/null                                                                                                                                                                 
+                      expected response to have status code 400 but got 200                                                                                                                                                                
+                      at assertion:0 in test-script                                                                                                                                                                                        
+                      inside "API 2 - POST /api/apply-coupon (FR-09) / Pass 1 - Domain Partitions / FR-09-P1-14 - Trường user_id là null"                                                                                                  
+                                                                                                                                                                                                                                           
+ 21.  AssertionError  FR-09-P1-14: Error field present                                                                                                                                                                                     
+                      expected { success: true, coupon_id: 1, …(3) } to have property 'error'                                                                                                                                              
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 2 - POST /api/apply-coupon (FR-09) / Pass 1 - Domain Partitions / FR-09-P1-14 - Trường user_id là null"                                                                                                  
+                                                                                                                                                                                                                                           
+ 22.  AssertionError  FR-09-P1-15: Status is 400 for invalid user_id type                                                                                                                                                                  
+                      expected response to have status code 400 but got 200                                                                                                                                                                
+                      at assertion:0 in test-script                                                                                                                                                                                        
+                      inside "API 2 - POST /api/apply-coupon (FR-09) / Pass 1 - Domain Partitions / FR-09-P1-15 - Trường user_id sai kiểu chuỗi"                                                                                           
+                                                                                                                                                                                                                                           
+ 23.  AssertionError  FR-09-P1-15: Error field present                                                                                                                                                                                     
+                      expected { success: true, coupon_id: 1, …(3) } to have property 'error'                                                                                                                                              
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 2 - POST /api/apply-coupon (FR-09) / Pass 1 - Domain Partitions / FR-09-P1-15 - Trường user_id sai kiểu chuỗi"                                                                                           
+                                                                                                                                                                                                                                           
+ 24.  AssertionError  FR-09-P2-01: Active coupon applied                                                                                                                                                                                   
+                      expected -4500000 to deeply equal 50000                                                                                                                                                                              
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 2 - POST /api/apply-coupon (FR-09) / Pass 2 - State Transitions / FR-09-P2-01 - Áp dụng mã SAVE10 đang hoạt động"                                                                                        
+                                                                                                                                                                                                                                           
+ 25.  AssertionError  FR-09-P2-05: Secondary user applies SAVE10 independently                                                                                                                                                             
+                      expected -4500000 to deeply equal 50000                                                                                                                                                                              
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 2 - POST /api/apply-coupon (FR-09) / Pass 2 - State Transitions / FR-09-P2-05 - Cô lập giới hạn lượt dùng theo từng user"                                                                                
+                                                                                                                                                                                                                                           
+ 26.  AssertionError  FR-09-P2-10: Status is 401 when unauthenticated                                                                                                                                                                      
+                      expected response to have status code 401 but got 200                                                                                                                                                                
+                      at assertion:0 in test-script                                                                                                                                                                                        
+                      inside "API 2 - POST /api/apply-coupon (FR-09) / Pass 2 - State Transitions / FR-09-P2-10 - Tiền điều kiện chưa đăng nhập (thiếu Authorization)"                                                                     
+                                                                                                                                                                                                                                           
+ 27.  AssertionError  FR-09-P2-10: Discount fields not returned                                                                                                                                                                            
+                      expected { success: true, coupon_id: 1, …(3) } to not have property 'discount_amount'                                                                                                                                
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 2 - POST /api/apply-coupon (FR-09) / Pass 2 - State Transitions / FR-09-P2-10 - Tiền điều kiện chưa đăng nhập (thiếu Authorization)"                                                                     
+                                                                                                                                                                                                                                           
+ 28.  AssertionError  FR-09-P3-01: Status is 403 for empty Bearer token                                                                                                                                                                    
+                      expected response to have status code 403 but got 200                                                                                                                                                                
+                      at assertion:0 in test-script                                                                                                                                                                                        
+                      inside "API 2 - POST /api/apply-coupon (FR-09) / Pass 3 - Security Testing / FR-09-P3-01 - Header Authorization Bearer với token rỗng"                                                                               
+                                                                                                                                                                                                                                           
+ 29.  AssertionError  FR-09-P3-01: No discount returned                                                                                                                                                                                    
+                      expected { success: true, coupon_id: 1, …(3) } to not have property 'discount_amount'                                                                                                                                
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 2 - POST /api/apply-coupon (FR-09) / Pass 3 - Security Testing / FR-09-P3-01 - Header Authorization Bearer với token rỗng"                                                                               
+                                                                                                                                                                                                                                           
+ 30.  AssertionError  FR-09-P3-02: Status is 403 for malformed JWT                                                                                                                                                                         
+                      expected response to have status code 403 but got 200                                                                                                                                                                
+                      at assertion:0 in test-script                                                                                                                                                                                        
+                      inside "API 2 - POST /api/apply-coupon (FR-09) / Pass 3 - Security Testing / FR-09-P3-02 - JWT Token sai định dạng hoặc sai chữ ký"                                                                                  
+                                                                                                                                                                                                                                           
+ 31.  AssertionError  FR-09-P3-02: Error field present                                                                                                                                                                                     
+                      expected { success: true, coupon_id: 1, …(3) } to have property 'error'                                                                                                                                              
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 2 - POST /api/apply-coupon (FR-09) / Pass 3 - Security Testing / FR-09-P3-02 - JWT Token sai định dạng hoặc sai chữ ký"                                                                                  
+                                                                                                                                                                                                                                           
+ 32.  AssertionError  FR-09-P3-03: Status is 403 for expired JWT                                                                                                                                                                           
+                      expected response to have status code 403 but got 200                                                                                                                                                                
+                      at assertion:0 in test-script                                                                                                                                                                                        
+                      inside "API 2 - POST /api/apply-coupon (FR-09) / Pass 3 - Security Testing / FR-09-P3-03 - JWT Token đã hết hạn"                                                                                                     
+                                                                                                                                                                                                                                           
+ 33.  AssertionError  FR-09-P3-03: Expired token rejected                                                                                                                                                                                  
+                      expected { success: true, coupon_id: 1, …(3) } to not have property 'discount_amount'                                                                                                                                
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 2 - POST /api/apply-coupon (FR-09) / Pass 3 - Security Testing / FR-09-P3-03 - JWT Token đã hết hạn"                                                                                                     
+                                                                                                                                                                                                                                           
+ 34.  AssertionError  FR-09-P3-04: Status is 403 for Basic scheme                                                                                                                                                                          
+                      expected response to have status code 403 but got 200                                                                                                                                                                
+                      at assertion:0 in test-script                                                                                                                                                                                        
+                      inside "API 2 - POST /api/apply-coupon (FR-09) / Pass 3 - Security Testing / FR-09-P3-04 - Sai scheme xác thực (Basic thay vì Bearer)"                                                                               
+                                                                                                                                                                                                                                           
+ 35.  AssertionError  FR-09-P3-04: Wrong scheme rejected                                                                                                                                                                                   
+                      expected { success: true, coupon_id: 1, …(3) } to not have property 'discount_amount'                                                                                                                                
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 2 - POST /api/apply-coupon (FR-09) / Pass 3 - Security Testing / FR-09-P3-04 - Sai scheme xác thực (Basic thay vì Bearer)"                                                                               
+                                                                                                                                                                                                                                           
+ 36.  AssertionError  FR-09-P3-05: Status is 403 when user_id mismatches JWT                                                                                                                                                               
+                      expected response to have status code 403 but got 200                                                                                                                                                                
+                      at assertion:0 in test-script                                                                                                                                                                                        
+                      inside "API 2 - POST /api/apply-coupon (FR-09) / Pass 3 - Security Testing / FR-09-P3-05 - IDOR user_id trong body khác với JWT"                                                                                     
+                                                                                                                                                                                                                                           
+ 37.  AssertionError  FR-09-P3-05: Error field present                                                                                                                                                                                     
+                      expected { success: true, coupon_id: 1, …(3) } to have property 'error'                                                                                                                                              
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 2 - POST /api/apply-coupon (FR-09) / Pass 3 - Security Testing / FR-09-P3-05 - IDOR user_id trong body khác với JWT"                                                                                     
+                                                                                                                                                                                                                                           
+ 38.  AssertionError  FR-09-P3-07: Customer receives expected discount                                                                                                                                                                     
+                      expected -4500000 to deeply equal 50000                                                                                                                                                                              
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 2 - POST /api/apply-coupon (FR-09) / Pass 3 - Security Testing / FR-09-P3-07 - Tài khoản customer hợp lệ được phép áp dụng mã"                                                                           
+                                                                                                                                                                                                                                           
+ 39.  AssertionError  FR-09-P3-12: Server ignores client-supplied discount_amount                                                                                                                                                          
+                      expected -4500000 to deeply equal 50000                                                                                                                                                                              
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 2 - POST /api/apply-coupon (FR-09) / Pass 3 - Security Testing / FR-09-P3-12 - Bảo toàn tính toán phía server (bỏ qua discount_amount giả lập)"                                                          
+                                                                                                                                                                                                                                           
+ 40.  AssertionError  FR-09-P4-02: Status is 200                                                                                                                                                                                           
+                      expected response to have status code 200 but got 400                                                                                                                                                                
+                      at assertion:0 in test-script                                                                                                                                                                                        
+                      inside "API 2 - POST /api/apply-coupon (FR-09) / Pass 4 - Schema Validation / FR-09-P4-02 - Bất biến số học và giá trị không âm"                                                                                     
+                                                                                                                                                                                                                                           
+ 41.  AssertionError  FR-09-P4-02: Non-negative & arithmetic invariant holds                                                                                                                                                               
+                      expected undefined to be a number or a date                                                                                                                                                                          
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 2 - POST /api/apply-coupon (FR-09) / Pass 4 - Schema Validation / FR-09-P4-02 - Bất biến số học và giá trị không âm"                                                                                     
+                                                                                                                                                                                                                                           
+ 42.  AssertionError  FR-09-P4-03: final_amount must be >= 0                                                                                                                                                                               
+                      expected -40000 to be at least +0                                                                                                                                                                                    
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 2 - POST /api/apply-coupon (FR-09) / Pass 4 - Schema Validation / FR-09-P4-03 - Đảm bảo final_amount >= 0 khi discount_value > total_amount"                                                             
+                                                                                                                                                                                                                                           
+ 43.  AssertionError  FR-09-EXT-01: Should reject IDOR user_id mismatch with 403                                                                                                                                                           
+                      expected response to have status code 403 but got 200                                                                                                                                                                
+                      at assertion:0 in test-script                                                                                                                                                                                        
+                      inside "API 2 - POST /api/apply-coupon (FR-09) / Student Extensions (FR-09-EXT) / FR-09-EXT-01 - Active IDOR Exploitation (User A dùng user_id của User B)"                                                          
+                                                                                                                                                                                                                                           
+ 44.  AssertionError  FR-09-EXT-04: Reject JSON array in total_amount with 400                                                                                                                                                             
+                      expected response to have status code 400 but got 200                                                                                                                                                                
+                      at assertion:0 in test-script                                                                                                                                                                                        
+                      inside "API 2 - POST /api/apply-coupon (FR-09) / Student Extensions (FR-09-EXT) / FR-09-EXT-04 - Type Confusion với JSON Array ([500000]) trong total_amount"                                                        
+                                                                                                                                                                                                                                           
+ 45.  AssertionError  FR-09-EXT-05: Floating point sum remains consistent                                                                                                                                                                  
+                      expected -2700003 to be at least +0                                                                                                                                                                                  
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 2 - POST /api/apply-coupon (FR-09) / Student Extensions (FR-09-EXT) / FR-09-EXT-05 - Sai số dấu phẩy động IEEE 754 (300000.33)"                                                                          
+                                                                                                                                                                                                                                           
+ 46.  AssertionError  FR-09-EXT-06: final_amount must never be negative                                                                                                                                                                    
+                      expected -40000 to be at least +0                                                                                                                                                                                    
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 2 - POST /api/apply-coupon (FR-09) / Student Extensions (FR-09-EXT) / FR-09-EXT-06 - Kiểm tra chặn sàn final_amount >= 0 khi discount_value > total_amount"                                              
+                                                                                                                                                                                                                                           
+ 47.  AssertionError  FR-18-P1-05 - Error JSON has non-empty error field                                                                                                                                                                   
+                      expected undefined to be a string                                                                                                                                                                                    
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Pass 1 - Domain Partitions (Audited) / FR-18-P1-05 - Self transition pending -> pending"                                                                  
+                                                                                                                                                                                                                                           
+ 48.  AssertionError  FR-18-P1-06 - Error JSON has non-empty error field                                                                                                                                                                   
+                      expected undefined to be a string                                                                                                                                                                                    
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Pass 1 - Domain Partitions (Audited) / FR-18-P1-06 - Out-of-enum status processing"                                                                       
+                                                                                                                                                                                                                                           
+ 49.  AssertionError  FR-18-P1-07 - Error JSON has non-empty error field                                                                                                                                                                   
+                      expected undefined to be a string                                                                                                                                                                                    
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Pass 1 - Domain Partitions (Audited) / FR-18-P1-07 - Uppercase status CONFIRMED"                                                                          
+                                                                                                                                                                                                                                           
+ 50.  AssertionError  FR-18-P1-08 - Error JSON has non-empty error field                                                                                                                                                                   
+                      expected undefined to be a string                                                                                                                                                                                    
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Pass 1 - Domain Partitions (Audited) / FR-18-P1-08 - Missing status field"                                                                                
+                                                                                                                                                                                                                                           
+ 51.  AssertionError  FR-18-P1-09 - Error JSON has non-empty error field                                                                                                                                                                   
+                      expected undefined to be a string                                                                                                                                                                                    
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Pass 1 - Domain Partitions (Audited) / FR-18-P1-09 - Null status field"                                                                                   
+                                                                                                                                                                                                                                           
+ 52.  AssertionError  FR-18-P1-10 - Error JSON has non-empty error field                                                                                                                                                                   
+                      expected undefined to be a string                                                                                                                                                                                    
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Pass 1 - Domain Partitions (Audited) / FR-18-P1-10 - Empty status string"                                                                                 
+                                                                                                                                                                                                                                           
+ 53.  AssertionError  FR-18-P1-11 - Error JSON has non-empty error field                                                                                                                                                                   
+                      expected undefined to be a string                                                                                                                                                                                    
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Pass 1 - Domain Partitions (Audited) / FR-18-P1-11 - Wrong type for status (number)"                                                                      
+                                                                                                                                                                                                                                           
+ 54.  AssertionError  FR-18-P1-12 - Error JSON has non-empty error field                                                                                                                                                                   
+                      expected undefined to be a string                                                                                                                                                                                    
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Pass 1 - Domain Partitions (Audited) / FR-18-P1-12 - Non-existent order id 999999"                                                                        
+                                                                                                                                                                                                                                           
+ 55.  AssertionError  FR-18-P1-13 - Error JSON has non-empty error field                                                                                                                                                                   
+                      expected undefined to be a string                                                                                                                                                                                    
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Pass 1 - Domain Partitions (Audited) / FR-18-P1-13 - Boundary order id 0"                                                                                 
+                                                                                                                                                                                                                                           
+ 56.  AssertionError  FR-18-P1-14 - Error JSON has non-empty error field                                                                                                                                                                   
+                      expected undefined to be a string                                                                                                                                                                                    
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Pass 1 - Domain Partitions (Audited) / FR-18-P1-14 - Negative order id -1"                                                                                
+                                                                                                                                                                                                                                           
+ 57.  AssertionError  FR-18-P1-15 - Error JSON has non-empty error field                                                                                                                                                                   
+                      expected undefined to be a string                                                                                                                                                                                    
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Pass 1 - Domain Partitions (Audited) / FR-18-P1-15 - Non-numeric order id abc"                                                                            
+                                                                                                                                                                                                                                           
+ 58.  AssertionError  FR-18-P2-04 - Error JSON has non-empty error field                                                                                                                                                                   
+                      expected undefined to be a string                                                                                                                                                                                    
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Pass 2 - State Transitions (Audited) / FR-18-P2-04 - Invalid jump pending -> delivered"                                                                   
+                                                                                                                                                                                                                                           
+ 59.  AssertionError  FR-18-P2-05 - Error JSON has non-empty error field                                                                                                                                                                   
+                      expected undefined to be a string                                                                                                                                                                                    
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Pass 2 - State Transitions (Audited) / FR-18-P2-05 - Invalid jump pending -> shipping"                                                                    
+                                                                                                                                                                                                                                           
+ 60.  AssertionError  FR-18-P2-06 - Error JSON has non-empty error field                                                                                                                                                                   
+                      expected undefined to be a string                                                                                                                                                                                    
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Pass 2 - State Transitions (Audited) / FR-18-P2-06 - Invalid jump confirmed -> delivered"                                                                 
+                                                                                                                                                                                                                                           
+ 61.  AssertionError  FR-18-P2-07 - Error JSON has non-empty error field                                                                                                                                                                   
+                      expected undefined to be a string                                                                                                                                                                                    
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Pass 2 - State Transitions (Audited) / FR-18-P2-07 - Invalid backward shipping -> confirmed"                                                              
+                                                                                                                                                                                                                                           
+ 62.  AssertionError  FR-18-P2-08 - Error JSON has non-empty error field                                                                                                                                                                   
+                      expected undefined to be a string                                                                                                                                                                                    
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Pass 2 - State Transitions (Audited) / FR-18-P2-08 - Invalid backward confirmed -> pending"                                                               
+                                                                                                                                                                                                                                           
+ 63.  AssertionError  FR-18-P2-09 - Error JSON has non-empty error field                                                                                                                                                                   
+                      expected undefined to be a string                                                                                                                                                                                    
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Pass 2 - State Transitions (Audited) / FR-18-P2-09 - Terminal delivered -> canceled"                                                                      
+                                                                                                                                                                                                                                           
+ 64.  AssertionError  FR-18-P2-10 - Error JSON has non-empty error field                                                                                                                                                                   
+                      expected undefined to be a string                                                                                                                                                                                    
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Pass 2 - State Transitions (Audited) / FR-18-P2-10 - Terminal canceled -> confirmed"                                                                      
+                                                                                                                                                                                                                                           
+ 65.  AssertionError  FR-18-P3-02 - Status code is 403                                                                                                                                                                                     
+                      expected response to have status code 403 but got 401                                                                                                                                                                
+                      at assertion:0 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Pass 3 - Security Testing (Audited HTTP) / FR-18-P3-02 - Empty Bearer token (SEC-02)"                                                                     
+                                                                                                                                                                                                                                           
+ 66.  AssertionError  FR-18-P3-06 - Status code is 403                                                                                                                                                                                     
+                      expected response to have status code 403 but got 200                                                                                                                                                                
+                      at assertion:0 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Pass 3 - Security Testing (Audited HTTP) / FR-18-P3-06 - Customer role forbidden (SEC-03 / FR-12)"                                                        
+                                                                                                                                                                                                                                           
+ 67.  AssertionError  FR-18-P3-07 - Status code is 403                                                                                                                                                                                     
+                      expected response to have status code 403 but got 400                                                                                                                                                                
+                      at assertion:0 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Pass 3 - Security Testing (Audited HTTP) / FR-18-P3-07 - Customer owner forbidden on Admin API (SEC-03 / FR-12)"                                          
+                                                                                                                                                                                                                                           
+ 68.  AssertionError  FR-18-P3-08 - Status code is 403                                                                                                                                                                                     
+                      expected response to have status code 403 but got 400                                                                                                                                                                
+                      at assertion:0 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Pass 3 - Security Testing (Audited HTTP) / FR-18-P3-08 - Non-admin role token forbidden (SEC-03 / FR-12)"                                                 
+                                                                                                                                                                                                                                           
+ 69.  AssertionError  FR-18-P4-04 - Error JSON has non-empty error field                                                                                                                                                                   
+                      expected undefined to be a string                                                                                                                                                                                    
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Pass 4 - Schema Validation (Audited) / FR-18-P4-04 - 400 error JSON schema"                                                                               
+                                                                                                                                                                                                                                           
+ 70.  AssertionError  FR-18-P4-05 - Status code is 403                                                                                                                                                                                     
+                      expected response to have status code 403 but got 400                                                                                                                                                                
+                      at assertion:0 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Pass 4 - Schema Validation (Audited) / FR-18-P4-05 - 403 error JSON schema"                                                                               
+                                                                                                                                                                                                                                           
+ 71.  AssertionError  FR-18-P4-05 - Error JSON has non-empty error field                                                                                                                                                                   
+                      expected undefined to be a string                                                                                                                                                                                    
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Pass 4 - Schema Validation (Audited) / FR-18-P4-05 - 403 error JSON schema"                                                                               
+                                                                                                                                                                                                                                           
+ 72.  AssertionError  FR-18-P4-06 - Body has string message                                                                                                                                                                                
+                      expected undefined to deeply equal 'Order status updated'                                                                                                                                                            
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Pass 4 - Schema Validation (Audited) / FR-18-P4-06 - 200 response exact message schema"                                                                   
+                                                                                                                                                                                                                                           
+ 73.  AssertionError  FR-18-EXT-01 - Error JSON has non-empty error field                                                                                                                                                                  
+                      expected undefined to be a string                                                                                                                                                                                    
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Extensions - Student-Authored Cases (FR-18-EXT-01 to 06) / FR-18-EXT-01 (Step 1) - State-machine bypass pending -> delivered"                             
+                                                                                                                                                                                                                                           
+ 74.  AssertionError  FR-18-EXT-02 - Status code is 400                                                                                                                                                                                    
+                      expected response to have status code 400 but got 200                                                                                                                                                                
+                      at assertion:0 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Extensions - Student-Authored Cases (FR-18-EXT-01 to 06) / FR-18-EXT-02 - Terminal canceled -> delivered must be rejected (FR-10)"                        
+                                                                                                                                                                                                                                           
+ 75.  AssertionError  FR-18-EXT-02 - Error JSON has non-empty error field                                                                                                                                                                  
+                      expected undefined to be a string                                                                                                                                                                                    
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Extensions - Student-Authored Cases (FR-18-EXT-01 to 06) / FR-18-EXT-02 - Terminal canceled -> delivered must be rejected (FR-10)"                        
+                                                                                                                                                                                                                                           
+ 76.  AssertionError  FR-18-EXT-03 (Step 1) - Status code is 403                                                                                                                                                                           
+                      expected response to have status code 403 but got 200                                                                                                                                                                
+                      at assertion:0 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Extensions - Student-Authored Cases (FR-18-EXT-01 to 06) / FR-18-EXT-03 (Step 1) - Customer JWT vertical privilege escalation"                            
+                                                                                                                                                                                                                                           
+ 77.  AssertionError  FR-18-EXT-03 (Step 2) - Order status in DB is pending                                                                                                                                                                
+                      expected 'confirmed' to deeply equal 'pending'                                                                                                                                                                       
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Extensions - Student-Authored Cases (FR-18-EXT-01 to 06) / FR-18-EXT-03 (Step 2) (Verify DB State) - Confirm order stayed pending after customer attempt" 
+                                                                                                                                                                                                                                           
+ 78.  AssertionError  FR-18-EXT-04 - Error JSON has non-empty error field                                                                                                                                                                  
+                      expected undefined to be a string                                                                                                                                                                                    
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Extensions - Student-Authored Cases (FR-18-EXT-01 to 06) / FR-18-EXT-04 - Type confusion: status as JSON array"                                           
+                                                                                                                                                                                                                                           
+ 79.  AssertionError  FR-18-EXT-05 - Error JSON has non-empty error field                                                                                                                                                                  
+                      expected undefined to be a string                                                                                                                                                                                    
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Extensions - Student-Authored Cases (FR-18-EXT-01 to 06) / FR-18-EXT-05 - Whitespace & uppercase status " CONFIRMED ""                                    
+                                                                                                                                                                                                                                           
+ 80.  AssertionError  FR-18-EXT-06 - Error JSON has non-empty error field                                                                                                                                                                  
+                      expected undefined to be a string                                                                                                                                                                                    
+                      at assertion:1 in test-script                                                                                                                                                                                        
+                      inside "API 3 - PUT /api/admin/orders/:id/status (FR-18) / Extensions - Student-Authored Cases (FR-18-EXT-01 to 06) / FR-18-EXT-06 - SQLi string in :id parameter"                                                   

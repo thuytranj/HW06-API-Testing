@@ -15,6 +15,7 @@ I use AI tools for the following tasks:
 | API 3 (`PUT /api/admin/orders/:id/status`) Pass 3 — Security Testing & SEC-01–SEC-07 mapping | Antigravity (Gemini) |
 | API 3 (`PUT /api/admin/orders/:id/status`) Pass 4 — Schema Validation & Postman v2.1 Export | Antigravity (Gemini) |
 | Master Postman Collection Merge, Environment/CSV & Excel Summary Generation | Antigravity (Gemini) |
+| Newman CLI Execution, Postman Workspace Sync, Mock Server & Screenshot Capture | Antigravity (Gemini) |
 
 *Time zone for all timestamps: `UTC+07:00`.*
 
@@ -278,5 +279,45 @@ Merged the three audited Postman v2.1 collections and generated all requested HW
 - `postman/eshop_local.postman_environment.json`: Local Postman environment with `baseUrl` = `http://localhost:3000` and `studentId` = `23120367`.
 - `postman/login_data.csv`: Header + 10 rows of valid, invalid, and edge-case login inputs for Postman Collection Runner data-driven testing.
 - `test-cases/HW06_Test_Cases_and_Summary.xlsx`: 4-sheet workbook (`Summary`, `API1_Login`, `API2_ApplyCoupon`, `API3_OrderStatus`) containing all 127 AI-audited cases (`48 VALID`, `73 INCOMPLETE`, `6 INVALID`), audit reasoning, corrected expected results, and 18 student extensions (145 total cases).
+
+---
+
+
+### Interaction #14 — Newman CLI Execution, Postman Workspace Sync, Mock Server & Screenshot Capture
+
+- **AI Tool:** Antigravity (Gemini)
+- **Date & Time:** 2026-12-02 20:09:55
+- **Prompt:**
+
+````text
+Execute the full test run, Postman MCP sync, and evidence screenshot capture for HW06 (Student ID: `23120367`) using Newman CLI, Postman MCP, and `chrome-devtools-mcp`:
+
+### 1. Reset SQLite DB & Start EShop Backend
+- Remove/reset the existing SQLite database file in `backend/` so fixtures start clean, then start the EShop backend server in the background on `http://localhost:3000` and wait until `/api/products` is ready.
+
+### 2. Run Newman CLI & Export HTML Reports
+- Run the master suite:
+  `npx newman run postman/eshop_hw06.postman_collection.json -e postman/eshop_local.postman_environment.json -r cli,htmlextra --reporter-htmlextra-export reports/newman-report.html`
+- Save the CLI output to `reports/newman_cli_output.txt` and summarize all passed vs. failed test cases (listing every failed case exposing real SUT bugs).
+- Run the data-driven login folder with `-d postman/login_data.csv` and export `reports/newman-datadriven-report.html`.
+
+### 3. Sync Collection & Create Mock Server via Postman MCP
+- Use Postman MCP tools to import/sync `postman/eshop_hw06.postman_collection.json` and `postman/eshop_local.postman_environment.json` into my Postman Workspace, and create a Mock Server for the collection.
+
+### 4. Capture All Required Screenshots via `chrome-devtools-mcp` (`docs/screenshots/`)
+Create `docs/screenshots/` and use `chrome-devtools-mcp` on my active Chrome session to navigate, interact, and capture clean screenshots:
+1. `docs/screenshots/newman_report_summary.png`: Open `file://$(pwd)/reports/newman-report.html` in Chrome and capture the summary dashboard (showing total requests, assertions, pass/fail counts, and `localhost:3000`).
+2. `docs/screenshots/newman_report_failures.png`: Navigate to the "Failed Tests" tab/section of `reports/newman-report.html` and capture the detailed failure assertions.
+3. `docs/screenshots/postman_console_student_id.png`: Open Postman Web (`https://go.postman.co`), select the synced `EShop HW06 - Master API Test Collection` and environment `EShop Local (23120367)`, send a request (using localhost if Desktop Agent is active, or the Mock Server URL), open the bottom **Console** pane, expand the request headers, and capture a clear screenshot showing `X-Student-Id: 23120367`.
+4. `docs/screenshots/postman_runner_csv.png`: Open **Collection Runner** in Postman Web for the `API 1 - POST /api/login (FR-02)` folder, select `postman/login_data.csv` as the data file, run it, and capture the execution summary.
+5. `docs/screenshots/postman_mock_server.png`: Open the created **Mock Server** view in Postman Web showing its active mock URL and endpoints.
+````
+
+- **AI Output:**
+
+Reset `backend/database.sqlite`, started the EShop backend on `http://localhost:3000`, executed both Newman CLI suites, synced the collection/environment to Postman Web, deployed `EShop HW06 Mock Server` (`https://5111d818-99df-4eb4-887a-53bf9c331898.mock.pstmn.io`), and captured all 5 evidence screenshots:
+- `reports/newman-report.html` & `reports/newman_cli_output.txt`: Master suite run (220 requests, 361 assertions: 281 passed, 80 failed exposing real SUT defects).
+- `reports/newman-datadriven-report.html` & `reports/newman_datadriven_cli_output.txt`: 10-iteration CSV data-driven run (670 requests, 1,320 assertions: 1,170 passed, 150 failed).
+- `docs/screenshots/newman_report_summary.png`, `docs/screenshots/newman_report_failures.png`, `docs/screenshots/postman_console_student_id.png`, `docs/screenshots/postman_runner_csv.png`, and `docs/screenshots/postman_mock_server.png`.
 
 ---
