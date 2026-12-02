@@ -1,0 +1,11 @@
+tc_id,email,password,expected_status,note
+DATA-01,test@eshop.com,Test1234!,200,Valid customer login
+DATA-02,admin@eshop.com,Admin123!,200,Valid admin login
+DATA-03,test@eshop.com,WrongPass999!,401,Valid email with wrong password
+DATA-04,nonexistent_user@eshop.com,Test1234!,401,Unregistered email
+DATA-05,,Test1234!,401,Empty email string
+DATA-06,   ,Test1234!,401,Whitespace-only email
+DATA-07,invalid-email-format,Test1234!,401,Invalid email format without @
+DATA-08,test@eshop.com,,401,Empty password string
+DATA-09,' OR '1'='1,Test1234!,401,Defensive SQLi payload in email
+DATA-10,  TEST@ESHOP.COM  ,Test1234!,401,Uppercase and leading/trailing whitespace email edge case
