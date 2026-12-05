@@ -2,9 +2,9 @@
 
 - **Endpoint:** `POST /api/login` (FR-02: Đăng nhập & Khóa tài khoản)
 - **Nguồn đối chiếu:**
-  - Đặc tả API: [api_specification.md](../api_specification.md) (§1.2)
+  - Đặc tả API: [api_specification.md](../../api_specification.md) (§1.2)
   - Đặc tả nghiệp vụ & bảo mật: [README.md](../README.md) (FR-01, FR-02, FR-12, §9 SEC-01–SEC-07)
-  - Mã nguồn thực tế (SUT): [backend/server.js](../backend/server.js#L32-L66), [backend/database.js](../backend/database.js#L50-L95)
+  - Mã nguồn thực tế (SUT): [backend/server.js](../../backend/server.js#L32-L66), [backend/database.js](../../backend/database.js#L50-L95)
 - **Nguyên tắc kiểm định:** Kết quả mong đợi chuẩn (`Corrected_Expected_Result`) giữ nguyên yêu cầu đúng của đặc tả khi SUT triển khai sai, đồng thời giải quyết toàn bộ các điểm `TBD — human review` dựa trên mã nguồn thực tế và ghi rõ các sai lệch của SUT.
 
 ---

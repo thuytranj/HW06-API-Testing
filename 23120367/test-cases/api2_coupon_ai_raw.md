@@ -2,7 +2,7 @@
 
 - **Endpoint:** `POST /api/apply-coupon` (FR-09: Áp dụng Mã Giảm Giá)
 - **Base URL:** `http://localhost:3000`
-- **Nguồn đặc tả:** [api_specification.md](../api_specification.md) (§5.1), [README.md](../README.md) (FR-09, §9 SEC-01–SEC-07)
+- **Nguồn đặc tả:** [api_specification.md](../../api_specification.md) (§5.1), [README.md](../README.md) (FR-09, §9 SEC-01–SEC-07)
 - **Tổng số test case:** **43** (đạt yêu cầu tối thiểu 35 case)
   - **Pass 1 (Phân vùng miền giá trị — Domain Partitions):** 15 case (`FR-09-P1-01` → `FR-09-P1-15`)
   - **Pass 2 (Chuyển đổi trạng thái — State Transitions):** 10 case (`FR-09-P2-01` → `FR-09-P2-10`)

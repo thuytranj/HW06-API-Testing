@@ -4,7 +4,7 @@
 - **Repository:** [thuytranj/HW06-API-Testing](https://github.com/thuytranj/HW06-API-Testing)
 - **Danh sách GitHub Issues:** [https://github.com/thuytranj/HW06-API-Testing/issues](https://github.com/thuytranj/HW06-API-Testing/issues)
 - **Minh chứng danh sách Issues:** ![GitHub Issues](screenshots/github_issues.png)
-- **Bộ test thực thi:** [eshop_hw06.postman_collection.json](../postman/eshop_hw06.postman_collection.json) (Newman CLI: 220 requests, 361 assertions — 281 passed, 80 failed).
+- **Bộ test thực thi:** [eshop_hw06.postman_collection.json](postman/eshop_hw06.postman_collection.json) (Newman CLI: 220 requests, 361 assertions — 281 passed, 80 failed).
 
 ---
 

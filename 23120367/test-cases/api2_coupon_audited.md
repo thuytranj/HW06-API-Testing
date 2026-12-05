@@ -2,28 +2,28 @@
 
 - **Endpoint:** `POST /api/apply-coupon` (FR-09: Áp dụng Mã Giảm Giá)
 - **Nguồn đối chiếu:**
-  - Đặc tả API: [api_specification.md](../api_specification.md) (§5.1)
+  - Đặc tả API: [api_specification.md](../../api_specification.md) (§5.1)
   - Đặc tả nghiệp vụ & bảo mật: [README.md](../README.md) (FR-09, §9 SEC-01–SEC-07)
   - Bản nháp AI gốc: [api2_coupon_ai_raw.md](./api2_coupon_ai_raw.md) (43 case)
-  - Mã nguồn SUT: [server.js](../backend/server.js#L362-L440) (`POST /api/apply-coupon`), [server.js](../backend/server.js#L100-L110) (`authenticateToken`), [server.js](../backend/server.js#L443-L454) (`POST /api/coupon-usage`)
+  - Mã nguồn SUT: [server.js](../../backend/server.js#L362-L440) (`POST /api/apply-coupon`), [server.js](../../backend/server.js#L100-L110) (`authenticateToken`), [server.js](../../backend/server.js#L443-L454) (`POST /api/coupon-usage`)
 
 ---
 
 ## 1. Giải quyết các điểm `TBD — human review` & Sai lệch SUT phát hiện được
 
 1. **Mã HTTP lỗi 4xx và cấu trúc JSON lỗi (`error`):**
-   - Trong [server.js](../backend/server.js#L366-L438), tất cả phản hồi lỗi đều dùng trường JSON **`error`** (không phải `message`).
+   - Trong [server.js](../../backend/server.js#L366-L438), tất cả phản hồi lỗi đều dùng trường JSON **`error`** (không phải `message`).
    - Thiếu/rỗng `code` (`!code`): **`400`** `{"error": "Vui lòng nhập mã giảm giá"}`.
    - Mã không tồn tại, `is_active = 0`, hoặc đã bị xóa (`!coupon`): **`404`** `{"error": "Mã giảm giá không tồn tại hoặc đã bị vô hiệu hóa"}`.
    - Chưa đủ `min_order_amount` hoặc `total_amount` không hợp lệ/âm/0/null/sai kiểu (rơi vào nhánh `else`): **`400`** `{"error": "Đơn hàng chưa đủ giá trị tối thiểu ..."}`.
    - Mã hết hạn (`expiry < now`) hoặc hết lượt (`usage_count >= max_uses_per_user`): **`400`**.
-   - Với `authenticateToken` ([server.js](../backend/server.js#L100-L110)): thiếu header `Authorization` trả **`401`** `{"error": "Unauthorized"}`; token rỗng (`Bearer `), sai định dạng, hết hạn hoặc sai scheme trả **`403`** `{"error": "Forbidden"}` (tuy nhiên **sai lệch SUT**: `POST /api/apply-coupon` ở dòng 363 **không gắn middleware `authenticateToken`** nên thực tế không chặn được request chưa đăng nhập!).
+   - Với `authenticateToken` ([server.js](../../backend/server.js#L100-L110)): thiếu header `Authorization` trả **`401`** `{"error": "Unauthorized"}`; token rỗng (`Bearer `), sai định dạng, hết hạn hoặc sai scheme trả **`403`** `{"error": "Forbidden"}` (tuy nhiên **sai lệch SUT**: `POST /api/apply-coupon` ở dòng 363 **không gắn middleware `authenticateToken`** nên thực tế không chặn được request chưa đăng nhập!).
 2. **Xử lý `user_id` giữa Body và JWT (`req.user.id`):**
    - **Thực tế SUT:** `POST /api/apply-coupon` không xác thực JWT và **tin tưởng mù quáng `req.body.user_id`** (dòng 364, 386–395). Thậm chí nếu bỏ trống/null `user_id`, code đi vào nhánh `else` (dòng 416) và **bỏ qua hoàn toàn kiểm tra `max_uses_per_user`**.
    - **Kết quả mong đợi chuẩn theo đặc tả:** Giữ nguyên theo `README.md` (FR-09 C4, SEC-02): phải yêu cầu JWT hợp lệ (`401`/`403`) và không cho phép dùng `user_id` của người khác (`403`/`400`).
 3. **Cách theo dõi và tăng `used_count` (`coupon_usage`):**
    - `POST /api/apply-coupon` chỉ **đọc** `COUNT(*) as usage_count FROM coupon_usage WHERE coupon_id = ? AND user_id = ?` (dòng 388), **không** tự tăng `usage_count`.
-   - Lượt sử dụng được ghi nhận bởi endpoint riêng `POST /api/coupon-usage` ([server.js](../backend/server.js#L443-L454)) sau khi checkout thành công (endpoint này có gắn `authenticateToken` và lấy `req.user.id`).
+   - Lượt sử dụng được ghi nhận bởi endpoint riêng `POST /api/coupon-usage` ([server.js](../../backend/server.js#L443-L454)) sau khi checkout thành công (endpoint này có gắn `authenticateToken` và lấy `req.user.id`).
 4. **Quy tắc làm tròn số thập phân & công thức phần trăm:**
    - **Thực tế SUT:** Dùng `Math.floor(total_amount * (1 - coupon.discount_value))` (dòng 399–401) — vừa làm tròn xuống (`Math.floor`), vừa **sai công thức nghiêm trọng** (dùng `1 - discount_value` thay vì `discount_value / 100`, khiến `SAVE10` với `discount_value = 10` ra số âm `-4.500.000`).
    - **Kết quả mong đợi chuẩn theo đặc tả:** Giữ nguyên công thức `discount_amount = total * discount_value / 100` (`README.md` FR-09).

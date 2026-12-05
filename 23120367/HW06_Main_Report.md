@@ -184,15 +184,17 @@ Pipeline [.github/workflows/api-tests.yml](../.github/workflows/api-tests.yml) t
 - **Reusable Agent Skills đã triển khai:**
   - [eshop-api-test-gen](../.agents/skills/eshop-api-test-gen/SKILL.md): Đọc đặc tả `api_specification.md` & `README.md`, điều phối sinh test case theo đúng 4 lượt (Pass 1–4, tối thiểu 35 ca/endpoint), kiểm tra tính duy nhất & độ phủ rồi xuất đồng thời Markdown và Postman v2.1 JSON.
   - [hw06-ai-audit](../.agents/skills/hw06-ai-audit/SKILL.md): Tự động hóa việc ghi nhận lịch sử tương tác AI (công cụ, timestamp `UTC+07:00`, prompt gốc, kết quả) vào `HW06_AI_Audit_Report.md`.
-- **Pseudocode thiết kế:** [test_generator_pseudocode.md](test_generator_pseudocode.md).
-- **Self-drawn Diagram (Sơ đồ tự vẽ):** `[Chưa đính kèm — Sinh viên bổ sung file ảnh sơ đồ tự vẽ tại 23120367/test_generator_diagram.png theo quy định Anti-AI-Cheat]`.
+- **Pseudocode thiết kế:** [test_generator_pseudocode.md](AI-test-generator/test_generator_pseudocode.md).
+- **Self-drawn Diagram (Sơ đồ tự vẽ):** [AI test-generator diagram.png](AI-test-generator/AI%20test-generator%20diagram.png)
+
+  ![AI Test-Generator Diagram](AI-test-generator/AI%20test-generator%20diagram.png)
 
 ---
 
 ## 8. Phụ Lục & Tài Liệu Đính Kèm
 
 - **AI Audit Report (Mandatory Appendix):** [HW06_AI_Audit_Report.md](HW06_AI_Audit_Report.md)
-- **AI Critique (200–300 words, Mandatory):** `[Sinh viên tự viết đoạn phê bình 200–300 từ theo Mục 10 của đề bài]`
+- **AI Critique (200–300 words, Mandatory):** [AI Critique.md](AI-Critique/AI%20Critique.md)
 - **Bug Report:** [HW06_Bug_Report.md](HW06_Bug_Report.md)
 - **CI/CD Report:** [HW06_CICD_Report.md](HW06_CICD_Report.md)
 - **Test Cases & Summary (Excel):** [HW06_Test_Cases_and_Summary.xlsx](test-cases/HW06_Test_Cases_and_Summary.xlsx)

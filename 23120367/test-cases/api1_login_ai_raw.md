@@ -2,7 +2,7 @@
 
 - **Endpoint:** `POST /api/login` (FR-02: Đăng nhập & Khóa tài khoản)
 - **Base URL:** `http://localhost:3000`
-- **Nguồn đặc tả:** [api_specification.md](../api_specification.md) (§1.2), [README.md](../README.md) (FR-01, FR-02, FR-12, §9 SEC-01–SEC-07)
+- **Nguồn đặc tả:** [api_specification.md](../../api_specification.md) (§1.2), [README.md](../README.md) (FR-01, FR-02, FR-12, §9 SEC-01–SEC-07)
 - **Tổng số test case:** **41** (vượt ngưỡng tối thiểu 35 case)
   - **Pass 1 (Phân vùng miền giá trị — Domain Partitions):** 15 case (`FR-02-P1-01` → `FR-02-P1-15`)
   - **Pass 2 (Chuyển đổi trạng thái — State Transitions):** 9 case (`FR-02-P2-01` → `FR-02-P2-09`)

@@ -2,20 +2,20 @@
 
 - **Endpoint:** `PUT /api/admin/orders/:id/status` (FR-18: Quản lý Đơn hàng — Admin)
 - **Nguồn đối chiếu:**
-  - Đặc tả API: [api_specification.md](../api_specification.md) (§6.2)
+  - Đặc tả API: [api_specification.md](../../api_specification.md) (§6.2)
   - Đặc tả nghiệp vụ & bảo mật: [README.md](../README.md) (FR-10, FR-12, FR-18, §9 SEC-01–SEC-07)
   - Bản nháp AI gốc: [api3_order_status_ai_raw.md](./api3_order_status_ai_raw.md) (43 case)
-  - Mã nguồn SUT: [server.js](../backend/server.js#L525-L568) (`PUT /api/admin/orders/:id/status`), [server.js](../backend/server.js#L100-L110) (`authenticateToken`), [server.js](../backend/server.js#L297-L309) (`POST /api/checkout`)
+  - Mã nguồn SUT: [server.js](../../backend/server.js#L525-L568) (`PUT /api/admin/orders/:id/status`), [server.js](../../backend/server.js#L100-L110) (`authenticateToken`), [server.js](../../backend/server.js#L297-L309) (`POST /api/checkout`)
 
 ---
 
 ## 1. Giải quyết toàn bộ 17 điểm `TBD — human review` & Sai lệch SUT phát hiện được
 
-1. **Hành vi `authenticateToken` ([server.js](../backend/server.js#L100-L110)):**
+1. **Hành vi `authenticateToken` ([server.js](../../backend/server.js#L100-L110)):**
    - Thiếu header `Authorization` hoặc thiếu tiền tố `Bearer ` (`authHeader.split(" ")[1]` là `undefined`) → **`401`** `{"error": "Unauthorized"}`.
    - Token rỗng (`Authorization: Bearer ` khiến `split(" ")[1]` là `""`, không phải `null`/`undefined`), token sai chữ ký/hỏng cấu trúc, hoặc token hết hạn → `jwt.verify(...)` trả lỗi → **`403`** `{"error": "Forbidden"}` (thay vì `401` như kỳ vọng chuẩn ở bản nháp AI).
 2. **Thiếu kiểm tra quyền `role === 'admin'` (Lỗ hổng bảo mật nghiêm trọng — FR-12 / SEC-03):**
-   - **Thực tế SUT:** Route `app.put("/api/admin/orders/:id/status", authenticateToken, ...)` ([server.js](../backend/server.js#L525)) **chỉ gọi `authenticateToken`** và **không hề kiểm tra `req.user.role === 'admin'`**. Mọi tài khoản `customer` hợp lệ đều có thể cập nhật trạng thái đơn hàng của bất kỳ ai (`200 OK`).
+   - **Thực tế SUT:** Route `app.put("/api/admin/orders/:id/status", authenticateToken, ...)` ([server.js](../../backend/server.js#L525)) **chỉ gọi `authenticateToken`** và **không hề kiểm tra `req.user.role === 'admin'`**. Mọi tài khoản `customer` hợp lệ đều có thể cập nhật trạng thái đơn hàng của bất kỳ ai (`200 OK`).
    - **Kết quả mong đợi chuẩn theo đặc tả:** Giữ nguyên **`403 Forbidden`** theo FR-12 và SEC-03 (`README.md`).
 3. **Mã HTTP & JSON cho `:id` không tồn tại hoặc không hợp lệ (`0`, `-1`, `abc`, `invalid-id`):**
    - **Thực tế SUT:** Truy vấn `SELECT status FROM orders WHERE id = ?` với `[req.params.id]`. Nếu không tìm thấy bản ghi (`!order`), trả về **`404`** `{"error": "Order not found"}` cho cả `999999`, `0`, `-1`, `abc`, `invalid-id` (không gây lỗi `500`).
@@ -23,10 +23,10 @@
    - **Thực tế SUT:** Mọi giá trị `status` không khớp các nhánh `if` hợp lệ (bao gồm `pending → pending`, chuỗi ngoài enum `"processing"`, viết hoa `"CONFIRMED"`, thiếu/null/rỗng/sai kiểu, nhảy cóc, chuyển lùi, sửa trạng thái kết thúc `delivered`) đều đi vào nhánh `!isValidTransition` và trả về **`400`** `{"error": "Invalid state transition from <currentStatus> to <status>"}`.
    - **Lưu ý quy tắc `shipping → canceled`:** Trong code SUT chỉ cho phép `shipping → delivered` (không cho `shipping → canceled`).
 5. **Lỗ hổng State Machine trong SUT (`canceled → delivered`):**
-   - **Thực tế SUT ([server.js](../backend/server.js#L550-L551)):** Có dòng code `if (currentStatus === "canceled" && status === "delivered") isValidTransition = true;`, cho phép chuyển đơn hàng từ trạng thái kết thúc `canceled` sang `delivered`!
+   - **Thực tế SUT ([server.js](../../backend/server.js#L550-L551)):** Có dòng code `if (currentStatus === "canceled" && status === "delivered") isValidTransition = true;`, cho phép chuyển đơn hàng từ trạng thái kết thúc `canceled` sang `delivered`!
    - **Kết quả mong đợi chuẩn theo đặc tả:** Giữ nguyên **`400`** theo FR-10 (`canceled` là trạng thái kết thúc, bất biến).
 6. **Cấu trúc JSON phản hồi `200 OK` & `4xx`:**
-   - Thành công (`200 OK`, [server.js](../backend/server.js#L563)): `{"message": "Order status updated"}` (không trả về object đơn hàng hay trường `status`; do đó để kiểm chứng `status` sau cập nhật cần gọi thêm `GET /api/admin/orders` hoặc `GET /api/orders/:id`). Không chứa `password`, `password_hash`, `resetToken`.
+   - Thành công (`200 OK`, [server.js](../../backend/server.js#L563)): `{"message": "Order status updated"}` (không trả về object đơn hàng hay trường `status`; do đó để kiểm chứng `status` sau cập nhật cần gọi thêm `GET /api/admin/orders` hoặc `GET /api/orders/:id`). Không chứa `password`, `password_hash`, `resetToken`.
    - Lỗi (`400`/`401`/`403`/`404`): Đều dùng trường JSON **`error`** (kiểu `string` không rỗng).
 
 ---

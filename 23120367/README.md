@@ -45,4 +45,4 @@
 - **Excel Test Cases & Summary:** [HW06_Test_Cases_and_Summary.xlsx](test-cases/HW06_Test_Cases_and_Summary.xlsx)
 - **Postman Master Collection & Environment:** [eshop_hw06.postman_collection.json](postman/eshop_hw06.postman_collection.json), [eshop_local.postman_environment.json](postman/eshop_local.postman_environment.json), [login_data.csv](postman/login_data.csv)
 - **Newman Reports:** [newman-report.html](reports/newman-report.html), [newman-datadriven-report.html](reports/newman-datadriven-report.html)
-- **AI Test-Generator Pseudocode & Skills:** [test_generator_pseudocode.md](test_generator_pseudocode.md), [eshop-api-test-gen](../.agents/skills/eshop-api-test-gen/SKILL.md), [hw06-ai-audit](../.agents/skills/hw06-ai-audit/SKILL.md)
+- **AI Test-Generator Diagram, Pseudocode & Skills:** [AI test-generator diagram.png](AI-test-generator/AI%20test-generator%20diagram.png), [test_generator_pseudocode.md](AI-test-generator/test_generator_pseudocode.md), [eshop-api-test-gen](../.agents/skills/eshop-api-test-gen/SKILL.md), [hw06-ai-audit](../.agents/skills/hw06-ai-audit/SKILL.md)

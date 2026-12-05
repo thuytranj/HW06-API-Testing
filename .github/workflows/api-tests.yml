@@ -38,8 +38,8 @@ jobs:
       - name: Run Newman API test suite (verified passing contract subset)
         run: |
           mkdir -p reports
-          newman run postman/eshop_hw06.postman_collection.json \
-            -e postman/eshop_local.postman_environment.json \
+          newman run 23120367/postman/eshop_hw06.postman_collection.json \
+            -e 23120367/postman/eshop_local.postman_environment.json \
             --folder "00 - Setup (Auth & Dynamic Order Fixtures)" \
             -r cli,htmlextra \
             --reporter-htmlextra-export reports/newman-report.html
