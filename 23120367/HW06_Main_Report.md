@@ -4,6 +4,7 @@
 - **Sinh viên thực hiện (Student ID):** `23120367`
 - **Hệ thống kiểm thử (SUT):** EShop (`Node.js + Express + SQLite`, chạy tại `http://localhost:3000`)
 - **Public GitHub Repository:** [https://github.com/thuytranj/HW06-API-Testing](https://github.com/thuytranj/HW06-API-Testing)
+- **Video Demo (YouTube):** [https://youtu.be/-C9Ssue3CBY](https://youtu.be/-C9Ssue3CBY)
 - **Tài liệu đặc tả tham chiếu:** [api_specification.md](../api_specification.md), [README.md](../README.md)
 
 ---
@@ -179,11 +180,15 @@ Pipeline [.github/workflows/api-tests.yml](../.github/workflows/api-tests.yml) t
 
 ---
 
-## 7. Thiết Kế Agent Skill & AI Test Generator (Bloom-AI G9.5)
+## 7. Thiết Kế Agent Skill, OpenAPI 3.0.3 Contract & AI Test Generator (Bloom-AI G9.5)
 
 - **Reusable Agent Skills đã triển khai:**
   - [eshop-api-test-gen](../.agents/skills/eshop-api-test-gen/SKILL.md): Đọc đặc tả `api_specification.md` & `README.md`, điều phối sinh test case theo đúng 4 lượt (Pass 1–4, tối thiểu 35 ca/endpoint), kiểm tra tính duy nhất & độ phủ rồi xuất đồng thời Markdown và Postman v2.1 JSON.
   - [hw06-ai-audit](../.agents/skills/hw06-ai-audit/SKILL.md): Tự động hóa việc ghi nhận lịch sử tương tác AI (công cụ, timestamp `UTC+07:00`, prompt gốc, kết quả) vào `HW06_AI_Audit_Report.md`.
+- **OpenAPI 3.0.3 Specification & Human Audit:**
+  - [eshop_openapi.yaml](OpenAPI/eshop_openapi.yaml): Chuyển đổi đặc tả 3 API kiểm thử (`POST /api/login`, `POST /api/apply-coupon`, `PUT /api/admin/orders/{id}/status`) sang chuẩn OpenAPI 3.0.3 (đã kiểm tra hợp lệ cú pháp YAML).
+  - [openapi_audit.md](OpenAPI/openapi_audit.md): Kiểm toán thủ công (human-style audit) đối chiếu file OpenAPI với `api_specification.md`, `README.md` và `backend/server.js`; phân loại từng path, request schema, security scheme và response status (`200`, `400`, `401`, `403`, `404`) theo 3 nhãn `SPEC-BACKED`, `AI-INFERRED (Undocumented in spec)` và `SUT-DISCREPANCY` (xác nhận lại 6 lỗi thực tế trên SUT như rò rỉ mật khẩu plaintext, thiếu kiểm tra `role === 'admin'`, thiếu `authenticateToken` trên `/api/apply-coupon`, và cho phép `canceled -> delivered`).
+  - [HW06_AI_Audit_Report.md](HW06_AI_Audit_Report.md): Nhật ký tương tác AI (bao gồm bước sinh OpenAPI 3.0.3 và kiểm toán).
 - **Pseudocode thiết kế:** [test_generator_pseudocode.md](AI-test-generator/test_generator_pseudocode.md).
 - **Self-drawn Diagram (Sơ đồ tự vẽ):** [AI test-generator diagram.png](AI-test-generator/AI%20test-generator%20diagram.png)
 
@@ -194,8 +199,10 @@ Pipeline [.github/workflows/api-tests.yml](../.github/workflows/api-tests.yml) t
 ## 8. Phụ Lục & Tài Liệu Đính Kèm
 
 - **AI Audit Report (Mandatory Appendix):** [HW06_AI_Audit_Report.md](HW06_AI_Audit_Report.md)
+- **OpenAPI 3.0.3 Spec & Audit:** [eshop_openapi.yaml](OpenAPI/eshop_openapi.yaml) · [openapi_audit.md](OpenAPI/openapi_audit.md)
 - **AI Critique (200–300 words, Mandatory):** [AI Critique.md](AI-Critique/AI%20Critique.md)
 - **Bug Report:** [HW06_Bug_Report.md](HW06_Bug_Report.md)
 - **CI/CD Report:** [HW06_CICD_Report.md](HW06_CICD_Report.md)
+- **Video Demo (YouTube):** [https://youtu.be/-C9Ssue3CBY](https://youtu.be/-C9Ssue3CBY)
 - **Test Cases & Summary (Excel):** [HW06_Test_Cases_and_Summary.xlsx](test-cases/HW06_Test_Cases_and_Summary.xlsx)
 - **Git Commit Log:** `[Xuất bằng lệnh git log --stat > 23120367/git_commit_log.txt]`

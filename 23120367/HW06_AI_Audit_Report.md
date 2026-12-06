@@ -16,6 +16,8 @@ I use AI tools for the following tasks:
 | API 3 (`PUT /api/admin/orders/:id/status`) Pass 4 — Schema Validation & Postman v2.1 Export | Antigravity (Gemini) |
 | Master Postman Collection Merge, Environment/CSV & Excel Summary Generation | Antigravity (Gemini) |
 | Newman CLI Execution, Postman Workspace Sync, Mock Server & Screenshot Capture | Antigravity (Gemini) |
+| OpenAPI 3.0.3 Generation & Human-Style Spec/SUT Audit | Antigravity (Gemini 4 Hydrogen) |
+
 
 *Time zone for all timestamps: `UTC+07:00`.*
 
@@ -319,5 +321,28 @@ Reset `backend/database.sqlite`, started the EShop backend on `http://localhost:
 - `reports/newman-report.html` & `reports/newman_cli_output.txt`: Master suite run (220 requests, 361 assertions: 281 passed, 80 failed exposing real SUT defects).
 - `reports/newman-datadriven-report.html` & `reports/newman_datadriven_cli_output.txt`: 10-iteration CSV data-driven run (670 requests, 1,320 assertions: 1,170 passed, 150 failed).
 - `docs/screenshots/newman_report_summary.png`, `docs/screenshots/newman_report_failures.png`, `docs/screenshots/postman_console_student_id.png`, `docs/screenshots/postman_runner_csv.png`, and `docs/screenshots/postman_mock_server.png`.
+
+---
+
+### Interaction #15 — OpenAPI 3.0.3 Generation & Human-Style Spec/SUT Audit
+
+- **AI Tool:** Antigravity (Gemini 4 Hydrogen)
+- **Date & Time:** 2026-12-05 18:29:54
+- **Prompt:**
+
+```text
+Convert the specification for our 3 tested EShop endpoints (`POST /api/login`, `POST /api/apply-coupon`, and `PUT /api/admin/orders/:id/status`) from `api_specification.md` and `README.md` into a valid OpenAPI 3.0.3 YAML file at `docs/eshop_openapi.yaml`.
+
+Because this OpenAPI file is AI-generated, immediately perform a human-style audit against `api_specification.md`, `README.md`, and `backend/server.js`:
+1. Create `docs/openapi_audit.md` in Vietnamese with an Audit Table classifying every path, request schema, security scheme, and response status (`200`, `400`, `401`, `403`, `404`) as `SPEC-BACKED`, `AI-INFERRED (Undocumented in spec)`, or `SUT-DISCREPANCY` (noting real backend bugs like plaintext password leak and missing `role === 'admin'` check).
+2. Use the `hw06-ai-audit` skill to log this OpenAPI generation and audit turn into `docs/HW06_AI_Audit_Report.md`.
+```
+
+- **AI Output:**
+
+Delivered the following artifacts:
+1. `docs/eshop_openapi.yaml` — Valid OpenAPI 3.0.3 YAML specification for `POST /api/login`, `POST /api/apply-coupon`, and `PUT /api/admin/orders/{id}/status` (validated with Ruby Psych YAML parser).
+2. `docs/openapi_audit.md` — Vietnamese human-style audit report with an Audit Table classifying every path, request schema, security scheme, and response status (`200`, `400`, `401`, `403`, `404`) as `SPEC-BACKED`, `AI-INFERRED (Undocumented in spec)`, or `SUT-DISCREPANCY`, documenting SUT bugs including plaintext password leak in `POST /api/login`, missing `role === 'admin'` check in `PUT /api/admin/orders/:id/status`, missing JWT authentication in `POST /api/apply-coupon`, invalid `canceled -> delivered` state transition, wrong percentage discount formula / `>` boundary check, and wrong login attempt increment (`+2`) / lockout duration (`180s`).
+3. `docs/HW06_AI_Audit_Report.md` — Logged this interaction in HW06 compliance format.
 
 ---

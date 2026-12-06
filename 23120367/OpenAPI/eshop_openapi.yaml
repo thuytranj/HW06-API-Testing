@@ -1,0 +1,309 @@
+openapi: 3.0.3
+info:
+  title: EShop API (Tested Endpoints)
+  version: "2.0.0"
+  description: >
+    OpenAPI 3.0.3 specification for the 3 tested EShop endpoints (`POST /api/login`,
+    `POST /api/apply-coupon`, and `PUT /api/admin/orders/{id}/status`), derived from
+    `api_specification.md` and `README.md`.
+servers:
+  - url: http://localhost:3000
+    description: Local EShop Backend API Server
+
+tags:
+  - name: Authentication
+    description: User authentication endpoints
+  - name: Coupons
+    description: Discount coupon calculation endpoints
+  - name: Admin Orders
+    description: Admin order management endpoints
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: "JWT token passed in the Authorization Bearer <token> header."
+
+  schemas:
+    ErrorResponse:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string
+          example: Invalid email or password
+
+    LoginRequest:
+      type: object
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+          format: email
+          example: test@domain.com
+        password:
+          type: string
+          format: password
+          example: Password123!
+
+    UserSummary:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 2
+        name:
+          type: string
+          example: Test User
+        email:
+          type: string
+          format: email
+          example: test@eshop.com
+        role:
+          type: string
+          enum: [user, admin]
+          example: user
+        shipping_address:
+          type: string
+          nullable: true
+          example: 123 Le Loi, Q1, TP.HCM
+        phone:
+          type: string
+          nullable: true
+          example: "0912345678"
+
+    LoginResponse:
+      type: object
+      required:
+        - token
+        - user
+      properties:
+        message:
+          type: string
+          example: Login successful
+        token:
+          type: string
+          description: Signed JWT token for authenticated requests.
+          example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+        user:
+          $ref: "#/components/schemas/UserSummary"
+
+    ApplyCouponRequest:
+      type: object
+      required:
+        - code
+        - total_amount
+      properties:
+        code:
+          type: string
+          example: SAVE10
+        total_amount:
+          type: number
+          minimum: 0
+          example: 500000
+        user_id:
+          type: integer
+          description: Optional user ID in `api_specification.md` (note FR-09 C4 requires JWT authentication).
+          example: 1
+
+    ApplyCouponResponse:
+      type: object
+      required:
+        - discount_amount
+        - final_amount
+      properties:
+        success:
+          type: boolean
+          example: true
+        coupon_id:
+          type: integer
+          example: 1
+        discount_amount:
+          type: number
+          example: 50000
+        final_amount:
+          type: number
+          example: 450000
+        message:
+          type: string
+          example: Áp dụng thành công! Giảm 10%
+
+    OrderStatus:
+      type: string
+      enum:
+        - pending
+        - confirmed
+        - shipping
+        - delivered
+        - canceled
+      example: confirmed
+
+    UpdateOrderStatusRequest:
+      type: object
+      required:
+        - status
+      properties:
+        status:
+          $ref: "#/components/schemas/OrderStatus"
+
+    UpdateOrderStatusResponse:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
+          example: Order status updated
+
+paths:
+  /api/login:
+    post:
+      tags:
+        - Authentication
+      summary: Đăng nhập tài khoản
+      description: >
+        Authenticates a user with email and password and returns a JWT token and user details.
+        Per FR-02, 3 or more consecutive failed login attempts temporarily lock the account for 30 seconds.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Login successful; returns JWT token and user object.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoginResponse"
+        "400":
+          description: Bad Request (invalid or missing email/password format).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Unauthorized (invalid email or password).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Forbidden (account temporarily locked after >= 3 failed attempts).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/apply-coupon:
+    post:
+      tags:
+        - Coupons
+      summary: Áp dụng mã giảm giá
+      description: >
+        Calculates discount_amount and final_amount for an order based on coupon rules C1-C5
+        (FR-09): active coupon, not expired, total_amount >= min_order_amount, valid JWT token,
+        and usage count below max_uses_per_user.
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ApplyCouponRequest"
+      responses:
+        "200":
+          description: Coupon applied successfully.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApplyCouponResponse"
+        "400":
+          description: Bad Request (missing code, expired coupon, below minimum order amount, or usage limit reached).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Unauthorized (missing or unauthenticated JWT token per FR-09 C4).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Forbidden (invalid or expired JWT token).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Not Found (coupon does not exist or is inactive).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/admin/orders/{id}/status:
+    put:
+      tags:
+        - Admin Orders
+      summary: Cập nhật trạng thái đơn hàng (Admin)
+      description: >
+        Updates an order's status following the FR-10 state machine:
+        pending -> confirmed | canceled; confirmed -> shipping | canceled; shipping -> delivered.
+        Delivered and canceled are final states. Requires a valid JWT token with role = 'admin' (FR-12, SEC-03).
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Order ID
+          schema:
+            type: integer
+            example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateOrderStatusRequest"
+      responses:
+        "200":
+          description: Order status updated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UpdateOrderStatusResponse"
+        "400":
+          description: Bad Request (invalid state transition or invalid status value).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Unauthorized (missing JWT token).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Forbidden (invalid JWT token or user does not have admin role).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Not Found (order does not exist).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"

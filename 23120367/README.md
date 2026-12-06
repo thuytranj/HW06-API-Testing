@@ -3,6 +3,7 @@
 - **Mã sinh viên (Student ID):** `23120367`
 - **Public GitHub Repository:** [https://github.com/thuytranj/HW06-API-Testing](https://github.com/thuytranj/HW06-API-Testing)
 - **GitHub Issues:** [https://github.com/thuytranj/HW06-API-Testing/issues](https://github.com/thuytranj/HW06-API-Testing/issues)
+- **Video Demo (YouTube):** [https://youtu.be/-C9Ssue3CBY](https://youtu.be/-C9Ssue3CBY)
 
 ---
 
@@ -38,6 +39,7 @@
 ## 3. Danh Mục Tài Liệu Nộp Bài (Deliverables Index)
 
 - **Main Report:** [HW06_Main_Report.md](HW06_Main_Report.md)
+- **Video Demo (YouTube):** [https://youtu.be/-C9Ssue3CBY](https://youtu.be/-C9Ssue3CBY)
 - **AI Audit Report:** [HW06_AI_Audit_Report.md](HW06_AI_Audit_Report.md)
 - **AI Critique (200–300 words):** [AI Critique.md](AI-Critique/AI%20Critique.md)
 - **Bug Report:** [HW06_Bug_Report.md](HW06_Bug_Report.md)
@@ -45,4 +47,5 @@
 - **Excel Test Cases & Summary:** [HW06_Test_Cases_and_Summary.xlsx](test-cases/HW06_Test_Cases_and_Summary.xlsx)
 - **Postman Master Collection & Environment:** [eshop_hw06.postman_collection.json](postman/eshop_hw06.postman_collection.json), [eshop_local.postman_environment.json](postman/eshop_local.postman_environment.json), [login_data.csv](postman/login_data.csv)
 - **Newman Reports:** [newman-report.html](reports/newman-report.html), [newman-datadriven-report.html](reports/newman-datadriven-report.html)
+- **OpenAPI 3.0.3 Spec & Audit:** [eshop_openapi.yaml](OpenAPI/eshop_openapi.yaml), [openapi_audit.md](OpenAPI/openapi_audit.md)
 - **AI Test-Generator Diagram, Pseudocode & Skills:** [AI test-generator diagram.png](AI-test-generator/AI%20test-generator%20diagram.png), [test_generator_pseudocode.md](AI-test-generator/test_generator_pseudocode.md), [eshop-api-test-gen](../.agents/skills/eshop-api-test-gen/SKILL.md), [hw06-ai-audit](../.agents/skills/hw06-ai-audit/SKILL.md)
