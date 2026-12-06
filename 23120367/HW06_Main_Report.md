@@ -198,9 +198,10 @@ Pipeline [.github/workflows/api-tests.yml](../.github/workflows/api-tests.yml) t
 
 ## 8. Phụ Lục & Tài Liệu Đính Kèm
 
-- **AI Audit Report (Mandatory Appendix):** [HW06_AI_Audit_Report.md](HW06_AI_Audit_Report.md)
+- **Main Report (PDF):** [HW06_Main_Report.pdf](HW06_Main_Report.pdf)
+- **AI Audit Report (Mandatory Appendix):** [HW06_AI_Audit_Report.md](HW06_AI_Audit_Report.md) · [PDF](HW06_AI_Audit_Report.pdf)
 - **OpenAPI 3.0.3 Spec & Audit:** [eshop_openapi.yaml](OpenAPI/eshop_openapi.yaml) · [openapi_audit.md](OpenAPI/openapi_audit.md)
-- **AI Critique (200–300 words, Mandatory):** [AI Critique.md](AI-Critique/AI%20Critique.md)
+- **AI Critique (200–300 words, Mandatory):** [AI Critique.md](AI-Critique/AI%20Critique.md) · [PDF](AI-Critique/AI%20Critique.pdf)
 - **Bug Report:** [HW06_Bug_Report.md](HW06_Bug_Report.md)
 - **CI/CD Report:** [HW06_CICD_Report.md](HW06_CICD_Report.md)
 - **Video Demo (YouTube):** [https://youtu.be/-C9Ssue3CBY](https://youtu.be/-C9Ssue3CBY)

@@ -32,16 +32,14 @@
 | **4** | Agent Skills (AI-driven test generator) | 10 | 9 |
 | | **Tổng cộng** | **100** | **99** |
 
-*(Điều chỉnh cột `Tự đánh giá` nếu cần để khớp với tên file nộp `<StudentID>_HW06_AI_API_<SelfAssessedGrade>.zip`.)*
-
 ---
 
 ## 3. Danh Mục Tài Liệu Nộp Bài (Deliverables Index)
 
-- **Main Report:** [HW06_Main_Report.md](HW06_Main_Report.md)
+- **Main Report:** [HW06_Main_Report.md](HW06_Main_Report.md) · [PDF](HW06_Main_Report.pdf)
 - **Video Demo (YouTube):** [https://youtu.be/-C9Ssue3CBY](https://youtu.be/-C9Ssue3CBY)
-- **AI Audit Report:** [HW06_AI_Audit_Report.md](HW06_AI_Audit_Report.md)
-- **AI Critique (200–300 words):** [AI Critique.md](AI-Critique/AI%20Critique.md)
+- **AI Audit Report:** [HW06_AI_Audit_Report.md](HW06_AI_Audit_Report.md) · [PDF](HW06_AI_Audit_Report.pdf)
+- **AI Critique (200–300 words):** [AI Critique.md](AI-Critique/AI%20Critique.md) · [PDF](AI-Critique/AI%20Critique.pdf)
 - **Bug Report:** [HW06_Bug_Report.md](HW06_Bug_Report.md)
 - **CI/CD Report:** [HW06_CICD_Report.md](HW06_CICD_Report.md)
 - **Excel Test Cases & Summary:** [HW06_Test_Cases_and_Summary.xlsx](test-cases/HW06_Test_Cases_and_Summary.xlsx)
