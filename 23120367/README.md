@@ -29,8 +29,8 @@
 | **1** | API 1 — full pipeline (generate + audit + extend + execute + bugs) | 30 | 30 |
 | **2** | API 2 — full pipeline (tương tự) | 30 | 30 |
 | **3** | API 3 — full pipeline (tương tự) | 30 | 30 |
-| **4** | Agent Skills (AI-driven test generator) | 10 | 9 |
-| | **Tổng cộng** | **100** | **99** |
+| **4** | Agent Skills (AI-driven test generator) | 10 | 10 |
+| | **Tổng cộng** | **100** | **100** |
 
 ---
 

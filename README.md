@@ -8,7 +8,7 @@
 
 ## Tài liệu nộp bài (`23120367/`)
 
-- **Tóm tắt & Tự đánh giá (`99/100`):** [23120367/README.md](23120367/README.md)
+- **Tóm tắt & Tự đánh giá (`100/100`):** [23120367/README.md](23120367/README.md)
 - **Báo cáo chính (Main Report):** [23120367/HW06_Main_Report.md](23120367/HW06_Main_Report.md) · [PDF](23120367/HW06_Main_Report.pdf)
 - **AI Audit Report:** [23120367/HW06_AI_Audit_Report.md](23120367/HW06_AI_Audit_Report.md) · [PDF](23120367/HW06_AI_Audit_Report.pdf)
 - **AI Critique (200–300 words):** [23120367/AI-Critique/AI Critique.md](23120367/AI-Critique/AI%20Critique.md) · [PDF](23120367/AI-Critique/AI%20Critique.pdf)
