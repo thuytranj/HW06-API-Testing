@@ -1,3 +1,36 @@
+# HW06 – API Testing (EShop SUT)
+
+- **Mã bài tập:** `HW06-AI`
+- **Sinh viên thực hiện (Student ID):** `23120367`
+- **Public GitHub Repository:** [https://github.com/thuytranj/HW06-API-Testing](https://github.com/thuytranj/HW06-API-Testing)
+- **GitHub Issues (6 Bugs):** [https://github.com/thuytranj/HW06-API-Testing/issues](https://github.com/thuytranj/HW06-API-Testing/issues)
+- **Video Demo (YouTube):** [https://youtu.be/-C9Ssue3CBY](https://youtu.be/-C9Ssue3CBY)
+
+## Tài liệu nộp bài (`23120367/`)
+
+- **Tóm tắt & Tự đánh giá (`99/100`):** [23120367/README.md](23120367/README.md)
+- **Báo cáo chính (Main Report):** [23120367/HW06_Main_Report.md](23120367/HW06_Main_Report.md) · [PDF](23120367/HW06_Main_Report.pdf)
+- **AI Audit Report:** [23120367/HW06_AI_Audit_Report.md](23120367/HW06_AI_Audit_Report.md) · [PDF](23120367/HW06_AI_Audit_Report.pdf)
+- **AI Critique (200–300 words):** [23120367/AI-Critique/AI Critique.md](23120367/AI-Critique/AI%20Critique.md) · [PDF](23120367/AI-Critique/AI%20Critique.pdf)
+- **Bug Report & CI/CD Report:** [23120367/HW06_Bug_Report.md](23120367/HW06_Bug_Report.md) · [23120367/HW06_CICD_Report.md](23120367/HW06_CICD_Report.md)
+- **OpenAPI 3.0.3 & Audit:** [23120367/OpenAPI/eshop_openapi.yaml](23120367/OpenAPI/eshop_openapi.yaml) · [23120367/OpenAPI/openapi_audit.md](23120367/OpenAPI/openapi_audit.md)
+- **Postman Collection, Environment & Newman Reports:** [23120367/postman/eshop_hw06.postman_collection.json](23120367/postman/eshop_hw06.postman_collection.json) · [23120367/reports/newman-report.html](23120367/reports/newman-report.html)
+- **Excel Test Cases & Summary:** [23120367/test-cases/HW06_Test_Cases_and_Summary.xlsx](23120367/test-cases/HW06_Test_Cases_and_Summary.xlsx)
+- **AI Test-Generator & Agent Skills:** [23120367/AI-test-generator/AI test-generator diagram.png](23120367/AI-test-generator/AI%20test-generator%20diagram.png) · [test_generator_pseudocode.md](23120367/AI-test-generator/test_generator_pseudocode.md) · [eshop-api-test-gen](.agents/skills/eshop-api-test-gen/SKILL.md) · [hw06-ai-audit](.agents/skills/hw06-ai-audit/SKILL.md)
+
+## Hướng dẫn chạy nhanh (Quick Start)
+
+```bash
+# 1. Khởi động EShop Backend SUT tại http://localhost:3000
+cd backend && npm install && node server.js
+
+# 2. Chạy Newman Master Suite (từ thư mục gốc repo)
+newman run 23120367/postman/eshop_hw06.postman_collection.json \
+  -e 23120367/postman/eshop_local.postman_environment.json
+```
+
+---
+
 # Đặc tả Yêu cầu Hệ thống (System Requirements Specification)
 
 # EShop — Phiên bản dành cho Kiểm thử Phần mềm
