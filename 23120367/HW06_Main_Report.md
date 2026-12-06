@@ -206,4 +206,4 @@ Pipeline [.github/workflows/api-tests.yml](../.github/workflows/api-tests.yml) t
 - **CI/CD Report:** [HW06_CICD_Report.md](HW06_CICD_Report.md)
 - **Video Demo (YouTube):** [https://youtu.be/-C9Ssue3CBY](https://youtu.be/-C9Ssue3CBY)
 - **Test Cases & Summary (Excel):** [HW06_Test_Cases_and_Summary.xlsx](test-cases/HW06_Test_Cases_and_Summary.xlsx)
-- **Git Commit Log:** `[Xuất bằng lệnh git log --stat > 23120367/git_commit_log.txt]`
+- **Git Commit Log:** [git_commit_log.txt](git_commit_log.txt)

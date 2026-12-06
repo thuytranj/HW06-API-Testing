@@ -46,4 +46,5 @@
 - **Postman Master Collection & Environment:** [eshop_hw06.postman_collection.json](postman/eshop_hw06.postman_collection.json), [eshop_local.postman_environment.json](postman/eshop_local.postman_environment.json), [login_data.csv](postman/login_data.csv)
 - **Newman Reports:** [newman-report.html](reports/newman-report.html), [newman-datadriven-report.html](reports/newman-datadriven-report.html)
 - **OpenAPI 3.0.3 Spec & Audit:** [eshop_openapi.yaml](OpenAPI/eshop_openapi.yaml), [openapi_audit.md](OpenAPI/openapi_audit.md)
+- **Git Commit Log:** [git_commit_log.txt](git_commit_log.txt)
 - **AI Test-Generator Diagram, Pseudocode & Skills:** [AI test-generator diagram.png](AI-test-generator/AI%20test-generator%20diagram.png), [test_generator_pseudocode.md](AI-test-generator/test_generator_pseudocode.md), [eshop-api-test-gen](../.agents/skills/eshop-api-test-gen/SKILL.md), [hw06-ai-audit](../.agents/skills/hw06-ai-audit/SKILL.md)

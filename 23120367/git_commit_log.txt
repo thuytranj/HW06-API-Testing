@@ -1,0 +1,406 @@
+commit 45a169c7ccc8ac9644fd6f744f0f9c8bb0b2ca6a
+Author: 23120367 <158675897+thuytranj@users.noreply.github.com>
+Date:   Sun Dec 6 12:06:25 2026 +0700
+
+    docs: update README with additional documentation and quick start guide
+
+ README.md | 33 +++++++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+
+commit 9d96e21cfdb9dae07a3260978f9a03978faac380
+Author: 23120367 <158675897+thuytranj@users.noreply.github.com>
+Date:   Sun Dec 6 12:01:45 2026 +0700
+
+    docs(pdf): export Main Report, AI Audit Report, and AI Critique to PDF
+
+ 23120367/AI-Critique/AI Critique.pdf | Bin 0 -> 119535 bytes
+ 23120367/HW06_AI_Audit_Report.pdf    | Bin 0 -> 578326 bytes
+ 23120367/HW06_Main_Report.md         |   5 +++--
+ 23120367/HW06_Main_Report.pdf        | Bin 0 -> 3512253 bytes
+ 23120367/README.md                   |   8 +++-----
+ 5 files changed, 6 insertions(+), 7 deletions(-)
+
+commit c642fbece0a953aea08a7f9b9ff954762e29651a
+Author: 23120367 <158675897+thuytranj@users.noreply.github.com>
+Date:   Sun Dec 6 11:46:32 2026 +0700
+
+    docs(openapi,report): add OpenAPI 3.0.3 spec, human audit, and YouTube demo link
+
+ 23120367/HW06_AI_Audit_Report.md    |  25 +++
+ 23120367/HW06_Main_Report.md        |   9 +-
+ 23120367/OpenAPI/eshop_openapi.yaml | 309 ++++++++++++++++++++++++++++++++++++
+ 23120367/OpenAPI/openapi_audit.md   |  59 +++++++
+ 23120367/README.md                  |   3 +
+ 5 files changed, 404 insertions(+), 1 deletion(-)
+
+commit 68121e2119c044ae0f4abecbde085410a0d05530
+Author: 23120367 <158675897+thuytranj@users.noreply.github.com>
+Date:   Sat Dec 5 15:42:31 2026 +0700
+
+    fix(docs,ci): update CI workflow paths and relative links under 23120367/
+
+ .github/workflows/api-tests.yml                  |  4 ++--
+ 23120367/HW06_Bug_Report.md                      |  2 +-
+ 23120367/HW06_Main_Report.md                     |  8 +++++---
+ 23120367/README.md                               |  2 +-
+ 23120367/test-cases/api1_login_ai_raw.md         |  2 +-
+ 23120367/test-cases/api1_login_audited.md        |  4 ++--
+ 23120367/test-cases/api2_coupon_ai_raw.md        |  2 +-
+ 23120367/test-cases/api2_coupon_audited.md       | 10 +++++-----
+ 23120367/test-cases/api3_order_status_audited.md | 12 ++++++------
+ 9 files changed, 24 insertions(+), 22 deletions(-)
+
+commit 75d5b50fcb54a76b6b54d089b02c53834d8a5782
+Author: 23120367 <158675897+thuytranj@users.noreply.github.com>
+Date:   Sat Dec 5 15:05:41 2026 +0700
+
+    docs: add pseudocode for EShop API Test Generator
+
+ .../AI-test-generator/AI test-generator diagram.png    | Bin 0 -> 585603 bytes
+ .../test_generator_pseudocode.md                       |   0
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+
+commit c00dca26318d5d12131ea809a51ac32e73f2c228
+Author: 23120367 <158675897+thuytranj@users.noreply.github.com>
+Date:   Fri Dec 4 23:52:09 2026 +0700
+
+    docs: add AI Critique and update main report with test summary and self-assessment
+
+ 23120367/AI-Critique/AI Critique.md             |   3 +
+ 23120367/HW06_Main_Report.md                    | 164 +++++++++++++++++-------
+ 23120367/README.md                              |  48 +++++++
+ 23120367/screenshots/newman_report_failures.png | Bin 272857 -> 777508 bytes
+ 23120367/screenshots/newman_report_summary.png  | Bin 470301 -> 518459 bytes
+ 23120367/screenshots/postman_runner_csv.png     | Bin 470338 -> 768452 bytes
+ 6 files changed, 167 insertions(+), 48 deletions(-)
+
+commit 8fcf9482694baeb04e4aced722846ada704ff267
+Author: 23120367 <158675897+thuytranj@users.noreply.github.com>
+Date:   Fri Dec 4 17:19:28 2026 +0700
+
+    docs(report): add HW06_Main_Report and reorganize deliverables under 23120367/
+
+ {docs => 23120367}/HW06_AI_Audit_Report.md         |    0
+ {docs => 23120367}/HW06_Bug_Report.md              |    0
+ {docs => 23120367}/HW06_CICD_Report.md             |    0
+ 23120367/HW06_Main_Report.md                       |  131 +
+ .../postman}/api1_login.postman_collection.json    |    0
+ .../postman}/api2_coupon.postman_collection.json   |    0
+ .../api3_order_status.postman_collection.json      |    0
+ .../postman}/eshop_hw06.postman_collection.json    |    0
+ .../postman}/eshop_local.postman_environment.json  |    0
+ {postman => 23120367/postman}/login_data.csv       |    0
+ .../reports}/newman-datadriven-report.html         |    0
+ {reports => 23120367/reports}/newman-report.html   |    0
+ .../reports}/newman_cli_output.txt                 |    0
+ 23120367/reports/newman_datadriven_cli_output.txt  | 6335 ++++++++++++++++++++
+ {docs => 23120367}/screenshots/cicd_run_fail.png   |  Bin
+ {docs => 23120367}/screenshots/cicd_run_pass.png   |  Bin
+ {docs => 23120367}/screenshots/github_issues.png   |  Bin
+ .../screenshots/newman_report_failures.png         |  Bin
+ .../screenshots/newman_report_summary.png          |  Bin
+ .../screenshots/postman_console_student_id.png     |  Bin 0 -> 583810 bytes
+ .../screenshots/postman_mock_server.png            |  Bin
+ .../screenshots/postman_runner_csv.png             |  Bin
+ .../test-cases}/HW06_Test_Cases_and_Summary.xlsx   |  Bin
+ .../test-cases}/api1_login_ai_raw.md               |    0
+ .../test-cases}/api1_login_audited.md              |    0
+ .../test-cases}/api2_coupon_ai_raw.md              |    0
+ .../test-cases}/api2_coupon_audited.md             |    0
+ .../test-cases}/api3_order_status_ai_raw.md        |    0
+ .../test-cases}/api3_order_status_audited.md       |    0
+ {docs => 23120367}/test_generator_pseudocode.md    |    0
+ docs/2026.HW06.API Testing_En.pdf                  |  Bin 0 -> 455391 bytes
+ docs/screenshots/postman_console_student_id.png    |  Bin 415182 -> 0 bytes
+ 32 files changed, 6466 insertions(+)
+
+commit 92704b49f6db57d31546312c1337ac57c3492348
+Author: 23120367 <158675897+thuytranj@users.noreply.github.com>
+Date:   Wed Dec 2 21:44:39 2026 +0700
+
+    docs(cicd): add HW06 CI/CD report and passing workflow screenshot
+
+ docs/HW06_CICD_Report.md           |  84 +++++++++++++++++++++++++++++++++++++
+ docs/screenshots/cicd_run_pass.png | Bin 0 -> 333022 bytes
+ 2 files changed, 84 insertions(+)
+
+commit 404a0d81e63eaa2782bb8bb8eec3224a38adec89
+Author: 23120367 <158675897+thuytranj@users.noreply.github.com>
+Date:   Wed Dec 2 21:41:56 2026 +0700
+
+    ci: run verified passing contract subset in GitHub Actions
+
+ .github/workflows/api-tests.yml    |   3 ++-
+ docs/screenshots/cicd_run_fail.png | Bin 0 -> 354647 bytes
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+commit d7e0f235ebb379230cf560e3ae71117b1033fcf8
+Author: 23120367 <158675897+thuytranj@users.noreply.github.com>
+Date:   Wed Dec 2 21:39:03 2026 +0700
+
+    ci: add GitHub Actions API test workflow and bug report (failing SUT run)
+
+ .github/workflows/api-tests.yml    |  51 ++++++++++++++++++++
+ docs/HW06_Bug_Report.md            |  92 +++++++++++++++++++++++++++++++++++++
+ docs/screenshots/github_issues.png | Bin 0 -> 474550 bytes
+ 3 files changed, 143 insertions(+)
+
+commit bb614487c4c9aa6141bb51c9ce6f552b19834603
+Author: 23120367 <158675897+thuytranj@users.noreply.github.com>
+Date:   Wed Dec 2 21:32:57 2026 +0700
+
+    test(execution): run master and data-driven suites via Newman and capture Postman evidence
+
+ docs/HW06_AI_Audit_Report.md                    |     43 +-
+ docs/screenshots/newman_report_failures.png     |    Bin 0 -> 272857 bytes
+ docs/screenshots/newman_report_summary.png      |    Bin 0 -> 470301 bytes
+ docs/screenshots/postman_console_student_id.png |    Bin 0 -> 415182 bytes
+ docs/screenshots/postman_mock_server.png        |    Bin 0 -> 246312 bytes
+ docs/screenshots/postman_runner_csv.png         |    Bin 0 -> 470338 bytes
+ postman/eshop_hw06.postman_collection.json      |    192 +-
+ reports/newman-datadriven-report.html           | 180678 +++++++++++++++++++++
+ reports/newman-report.html                      |  61138 +++++++
+ reports/newman_cli_output.txt                   |   2246 +
+ 10 files changed, 244200 insertions(+), 97 deletions(-)
+
+commit e12e7e24c4b81f68b8dc77dc04228ea82b530929
+Author: 23120367 <158675897+thuytranj@users.noreply.github.com>
+Date:   Wed Dec 2 15:30:51 2026 +0700
+
+    feat(audit-report): update AI audit report by adding master Postman collection merge details
+
+ docs/HW06_AI_Audit_Report.md | 62 ++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 60 insertions(+), 2 deletions(-)
+
+commit 2694f41504a21cd325a7f513d1d8e86046ac69da
+Author: 23120367 <158675897+thuytranj@users.noreply.github.com>
+Date:   Wed Dec 2 15:27:21 2026 +0700
+
+    feat(suite): merge master Postman v2.1 collection, environment, CSV data, and Excel summary
+
+ postman/eshop_hw06.postman_collection.json   | 10311 +++++++++++++++++++++++++
+ postman/eshop_local.postman_environment.json |    19 +
+ postman/login_data.csv                       |    11 +
+ test-cases/HW06_Test_Cases_and_Summary.xlsx  |   Bin 0 -> 40769 bytes
+ 4 files changed, 10341 insertions(+)
+
+commit e05101ff56cbf74a18e525aa1a82932ca1f4a331
+Author: 23120367 <158675897+thuytranj@users.noreply.github.com>
+Date:   Wed Dec 2 14:47:45 2026 +0700
+
+    feat(api3-order-status): add AI-generated test cases for Passes 1-4 and update audit report
+
+ docs/HW06_AI_Audit_Report.md | 71 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+
+commit d873a7735e7b641294aea01d34205f666bc13564
+Author: 23120367 <158675897+thuytranj@users.noreply.github.com>
+Date:   Wed Dec 2 14:45:40 2026 +0700
+
+    docs(api3-order-status): complete source-code audit and add 6 manual extension cases
+
+ postman/api3_order_status.postman_collection.json | 3604 +++++++++++++++++++--
+ test-cases/api3_order_status_audited.md           |   95 +
+ 2 files changed, 3402 insertions(+), 297 deletions(-)
+
+commit bad6c0a20da858eb0a51556ccd8c201d1c6c9b15
+Author: 23120367 <158675897+thuytranj@users.noreply.github.com>
+Date:   Wed Dec 2 14:10:20 2026 +0700
+
+    feat(api3-order-status): generate 43 AI test cases across 4 passes and initial Postman v2.1 collection
+
+ postman/api3_order_status.postman_collection.json | 1465 +++++++++++++++++++++
+ test-cases/api3_order_status_ai_raw.md            |  125 ++
+ 2 files changed, 1590 insertions(+)
+
+commit 716e485ad16fdd3b85a957afaf61a7b95f02d066
+Author: 23120367 <158675897+thuytranj@users.noreply.github.com>
+Date:   Wed Dec 2 13:08:31 2026 +0700
+
+    feat(api2-coupon): add AI-generated test cases for Passes 1-4 and update audit report
+
+ docs/HW06_AI_Audit_Report.md | 71 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+
+commit 6891d394f57c6458332c3c8c1f1fb38c12caf6ae
+Author: 23120367 <158675897+thuytranj@users.noreply.github.com>
+Date:   Wed Dec 2 13:05:53 2026 +0700
+
+    docs(api2-coupon): complete source-code audit and add 6 manual extension cases
+
+ postman/api2_coupon.postman_collection.json | 1727 +++++++++++++++++++++++----
+ test-cases/api2_coupon_audited.md           |  101 ++
+ 2 files changed, 1611 insertions(+), 217 deletions(-)
+
+commit 111826c4c0dfcd9234cd4b8eda87634473e35c5c
+Author: 23120367 <158675897+thuytranj@users.noreply.github.com>
+Date:   Wed Dec 2 01:58:42 2026 +0700
+
+    feat(api2-coupon): generate 43 AI test cases across 4 passes and initial Postman v2.1 collection
+
+ postman/api2_coupon.postman_collection.json | 861 ++++++++++++++++++++++++++++
+ test-cases/api2_coupon_ai_raw.md            | 118 ++++
+ 2 files changed, 979 insertions(+)
+
+commit 1fd37e6668a3e318ca7552f4066d06ebb7090948
+Author: 23120367 <158675897+thuytranj@users.noreply.github.com>
+Date:   Wed Dec 2 01:35:33 2026 +0700
+
+    feat: add pseudocode for EShop API test case generation process
+
+ docs/HW06_AI_Audit_Report.md      | 82 +++++++++++++++++++++++++++++++++++++++
+ docs/test_generator_pseudocode.md | 23 +++++++++++
+ 2 files changed, 105 insertions(+)
+
+commit f6c4f32d529d06f09a057a9c75dbadfdd79194bf
+Author: 23120367 <158675897+thuytranj@users.noreply.github.com>
+Date:   Tue Dec 1 23:47:37 2026 +0700
+
+    docs(api1-login): complete source-code audit and add 6 manual extension cases
+
+ postman/api1_login.postman_collection.json | 3192 +++++++++++++++++++++++++---
+ test-cases/api1_login_audited.md           |   88 +
+ 2 files changed, 3003 insertions(+), 277 deletions(-)
+
+commit 75da92cebad9d9ad328006761e6908c2377c4734
+Author: 23120367 <158675897+thuytranj@users.noreply.github.com>
+Date:   Tue Dec 1 22:59:37 2026 +0700
+
+    feat(api1-login): generate 41 AI test cases across 4 passes and initial Postman v2.1 collection
+
+ postman/api1_login.postman_collection.json | 484 +++++++++++++++++++++++++++++
+ test-cases/api1_login_ai_raw.md            | 123 ++++++++
+ 2 files changed, 607 insertions(+)
+
+commit 84cee0dbc9e38bd79445711360a3c35ffda19f0e
+Author: 23120367 <158675897+thuytranj@users.noreply.github.com>
+Date:   Tue Dec 1 22:12:44 2026 +0700
+
+    chore(skills): initialize eshop-api-test-gen and hw06-ai-audit skills
+
+ .agents/skills/eshop-api-test-gen/SKILL.md | 73 ++++++++++++++++++++++++++++++
+ .agents/skills/hw06-ai-audit/SKILL.md      | 55 ++++++++++++++++++++++
+ 2 files changed, 128 insertions(+)
+
+commit e7267e83f230d82738a00914be5f3b7983488ff8
+Author: 23120367 <158675897+thuytranj@users.noreply.github.com>
+Date:   Sun Nov 8 12:54:26 2026 +0700
+
+    feat: refactor API endpoints to use environment variable for base URL
+
+ .env.example                              | 3 +++
+ .gitignore                                | 1 +
+ docker-compose.yml                        | 4 ++++
+ frontend-admin/src/App.jsx                | 2 +-
+ frontend-web/src/config.js                | 1 +
+ frontend-web/src/context/AuthContext.jsx  | 5 +++--
+ frontend-web/src/pages/Checkout.jsx       | 7 ++++---
+ frontend-web/src/pages/ForgotPassword.jsx | 5 +++--
+ frontend-web/src/pages/Home.jsx           | 3 ++-
+ frontend-web/src/pages/ProductDetail.jsx  | 3 ++-
+ frontend-web/src/pages/Profile.jsx        | 7 ++++---
+ frontend-web/src/pages/Register.jsx       | 3 ++-
+ 12 files changed, 30 insertions(+), 14 deletions(-)
+
+commit ae59492619426fcf83a5cce18598001e99ccea71
+Author: 23120367 <158675897+thuytranj@users.noreply.github.com>
+Date:   Thu Sep 24 23:55:16 2026 +0700
+
+    feat(deploy): add Docker and docker-compose configuration for application services
+
+ .dockerignore                |   5 +++++
+ backend/.dockerignore        |   4 ++++
+ backend/.gitignore           |  24 ++++++++++++++++++++++++
+ backend/Dockerfile           |  14 ++++++++++++++
+ backend/database.sqlite      | Bin 36864 -> 36864 bytes
+ backend/package.json         |   3 +++
+ docker-compose.yml           |  33 +++++++++++++++++++++++++++++++++
+ frontend-admin/.dockerignore |   5 +++++
+ frontend-admin/Dockerfile    |  14 ++++++++++++++
+ frontend-web/.dockerignore   |   5 +++++
+ frontend-web/Dockerfile      |  14 ++++++++++++++
+ run_servers.sh               |  10 ++++++----
+ 12 files changed, 127 insertions(+), 4 deletions(-)
+
+commit 85af3ba875c88283615e22cb108f13e2fccaf0e9
+Author: ttbhanh-hcmus <ttbhanh@hcmus.edu.vn>
+Date:   Fri May 15 08:30:35 2026 +0700
+
+    first upload
+
+ README.md                                 |  290 +-
+ api_specification.md                      |  214 +
+ backend/database.js                       |  119 +
+ backend/database.sqlite                   |  Bin 0 -> 36864 bytes
+ backend/package-lock.json                 | 1663 ++++++
+ backend/package.json                      |   20 +
+ backend/server.js                         |  572 ++
+ backend/test_profile.js                   |    8 +
+ frontend-admin/.gitignore                 |   24 +
+ frontend-admin/README.md                  |   16 +
+ frontend-admin/eslint.config.js           |   21 +
+ frontend-admin/index.html                 |   13 +
+ frontend-admin/package-lock.json          | 3681 ++++++++++++
+ frontend-admin/package.json               |   32 +
+ frontend-admin/postcss.config.js          |    6 +
+ frontend-admin/public/favicon.svg         |    1 +
+ frontend-admin/public/icons.svg           |   24 +
+ frontend-admin/src/App.css                |  184 +
+ frontend-admin/src/App.jsx                |  922 +++
+ frontend-admin/src/assets/hero.png        |  Bin 0 -> 13057 bytes
+ frontend-admin/src/assets/react.svg       |    1 +
+ frontend-admin/src/assets/vite.svg        |    1 +
+ frontend-admin/src/index.css              |    8 +
+ frontend-admin/src/main.jsx               |   10 +
+ frontend-admin/tailwind.config.js         |   11 +
+ frontend-admin/vite.config.js             |   11 +
+ frontend-mobile/.gitignore                |   41 +
+ frontend-mobile/App.js                    | 1300 +++++
+ frontend-mobile/app.json                  |   29 +
+ frontend-mobile/assets/adaptive-icon.png  |  Bin 0 -> 17547 bytes
+ frontend-mobile/assets/favicon.png        |  Bin 0 -> 1466 bytes
+ frontend-mobile/assets/icon.png           |  Bin 0 -> 22380 bytes
+ frontend-mobile/assets/splash-icon.png    |  Bin 0 -> 17547 bytes
+ frontend-mobile/index.js                  |    8 +
+ frontend-mobile/package-lock.json         | 8773 +++++++++++++++++++++++++++++
+ frontend-mobile/package.json              |   18 +
+ frontend-web/.gitignore                   |   24 +
+ frontend-web/README.md                    |   16 +
+ frontend-web/eslint.config.js             |   21 +
+ frontend-web/index.html                   |   13 +
+ frontend-web/package-lock.json            | 3681 ++++++++++++
+ frontend-web/package.json                 |   32 +
+ frontend-web/postcss.config.js            |    6 +
+ frontend-web/public/favicon.svg           |    1 +
+ frontend-web/public/icons.svg             |   24 +
+ frontend-web/src/App.css                  |  184 +
+ frontend-web/src/App.jsx                  |   71 +
+ frontend-web/src/assets/hero.png          |  Bin 0 -> 13057 bytes
+ frontend-web/src/assets/react.svg         |    1 +
+ frontend-web/src/assets/vite.svg          |    1 +
+ frontend-web/src/context/AuthContext.jsx  |   50 +
+ frontend-web/src/context/CartContext.jsx  |   36 +
+ frontend-web/src/index.css                |   14 +
+ frontend-web/src/main.jsx                 |   10 +
+ frontend-web/src/pages/Cart.jsx           |   79 +
+ frontend-web/src/pages/Checkout.jsx       |  151 +
+ frontend-web/src/pages/ForgotPassword.jsx |  100 +
+ frontend-web/src/pages/Home.jsx           |  116 +
+ frontend-web/src/pages/Login.jsx          |   69 +
+ frontend-web/src/pages/ProductDetail.jsx  |   73 +
+ frontend-web/src/pages/Profile.jsx        |  217 +
+ frontend-web/src/pages/Register.jsx       |   83 +
+ frontend-web/tailwind.config.js           |   11 +
+ frontend-web/vite.config.js               |    7 +
+ run_servers.sh                            |    5 +
+ setup_guide.md                            |  117 +
+ 66 files changed, 23232 insertions(+), 2 deletions(-)
+
+commit 2f9bf2bab45855abf211377a5d5eba10031649e3
+Author: Hanh Tran <ttbhanh@fit.hcmus.edu.vn>
+Date:   Fri May 15 08:27:44 2026 +0700
+
+    Initial commit
+
+ README.md | 2 ++
+ 1 file changed, 2 insertions(+)
